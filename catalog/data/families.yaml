@@ -1,0 +1,201 @@
+# Unit families. Ids match vagfix-core Family ids; prefixes and suppliers follow
+# the MIB wiki train version page. Nothing is supported until M4 and M7 enable it.
+
+- id: mib1_entry
+  name:
+    en: "MIB1 Entry"
+    uk: "MIB1 Entry"
+  prefixes: ["MENT"]
+  suppliers: ["unknown"]
+  supported: false
+  sources:
+    - source: mibwiki_mirror
+      url: "https://github.com/LateAlways/mibwiki-mirror/blob/main/docs/General%20information/Train%20version/index.md"
+  checked: 2026-11-30
+  todo: "The wiki names no supplier for MENT."
+- id: mib1_standard
+  name:
+    en: "MIB1 Standard"
+    uk: "MIB1 Standard"
+  prefixes: ["MSTD"]
+  suppliers: ["panasonic"]
+  supported: false
+  sources:
+    - source: mibwiki_mirror
+      url: "https://github.com/LateAlways/mibwiki-mirror/blob/main/docs/General%20information/Train%20version/index.md"
+  checked: 2026-11-30
+- id: mib1_high
+  name:
+    en: "MIB1 High"
+    uk: "MIB1 High"
+  prefixes: ["MHIG"]
+  suppliers: ["harman"]
+  supported: false
+  sources:
+    - source: mibwiki_mirror
+      url: "https://github.com/LateAlways/mibwiki-mirror/blob/main/docs/General%20information/Train%20version/index.md"
+  checked: 2026-11-30
+- id: mib2_entry
+  name:
+    en: "MIB2 Entry"
+    uk: "MIB2 Entry"
+  prefixes: ["MEN2"]
+  suppliers: ["lg"]
+  supported: false
+  sources:
+    - source: mibwiki_mirror
+      url: "https://github.com/LateAlways/mibwiki-mirror/blob/main/docs/General%20information/Train%20version/index.md"
+  checked: 2026-11-30
+- id: mib2_standard
+  name:
+    en: "MIB2 Standard"
+    uk: "MIB2 Standard"
+  prefixes: ["MST2", "CNS2"]
+  suppliers: ["technisat_preh", "delphi"]
+  supported: false
+  sources:
+    - source: mibwiki_mirror
+      url: "https://github.com/LateAlways/mibwiki-mirror/blob/main/docs/General%20information/Train%20version/index.md"
+  checked: 2026-11-30
+- id: mib2_high
+  name:
+    en: "MIB2 High"
+    uk: "MIB2 High"
+  prefixes: ["MHI2", "MHI2Q"]
+  suppliers: ["harman_aisin"]
+  supported: false
+  sources:
+    - source: mibwiki_mirror
+      url: "https://github.com/LateAlways/mibwiki-mirror/blob/main/docs/General%20information/Train%20version/index.md"
+  checked: 2026-11-30
+- id: mib25_high
+  name:
+    en: "MIB2.5 High"
+    uk: "MIB2.5 High"
+  prefixes: []
+  suppliers: ["harman_aisin"]
+  supported: false
+  sources:
+    - source: mibwiki_mirror
+      url: "https://github.com/LateAlways/mibwiki-mirror/blob/main/docs/General%20information/Train%20version/index.md"
+  checked: 2026-11-30
+  todo: "No prefix of its own: the wiki calls the VWG13 brand variant of MHI2 'MIB2.5', and vagfix-core classifies MHI2 trains with VWG13 that way. Other MIB2.5 variants are not stated."
+- id: mib2_standard_plus
+  name:
+    en: "MIB2 Standard Plus"
+    uk: "MIB2 Standard Plus"
+  prefixes: ["MS2p"]
+  suppliers: ["aptiv"]
+  supported: false
+  sources:
+    - source: mibwiki_mirror
+      url: "https://github.com/LateAlways/mibwiki-mirror/blob/main/docs/General%20information/Train%20version/index.md"
+  checked: 2026-11-30
+- id: mib2_high_plus
+  name:
+    en: "MIB2 High Plus"
+    uk: "MIB2 High Plus"
+  prefixes: ["MH2p"]
+  suppliers: ["alpine"]
+  supported: false
+  sources:
+    - source: mibwiki_mirror
+      url: "https://github.com/LateAlways/mibwiki-mirror/blob/main/docs/General%20information/Train%20version/index.md"
+  checked: 2026-11-30
+- id: mib2_high_scale
+  name:
+    en: "MIB2 High Scale"
+    uk: "MIB2 High Scale"
+  prefixes: ["MHS2"]
+  suppliers: ["delphi"]
+  supported: false
+  sources:
+    - source: mibwiki_mirror
+      url: "https://github.com/LateAlways/mibwiki-mirror/blob/main/docs/General%20information/Train%20version/index.md"
+  checked: 2026-11-30
+- id: mib3_entry
+  name:
+    en: "MIB3 Entry"
+    uk: "MIB3 Entry"
+  prefixes: ["MEN3"]
+  suppliers: ["panasonic"]
+  supported: false
+  sources:
+    - source: mibwiki_mirror
+      url: "https://github.com/LateAlways/mibwiki-mirror/blob/main/docs/General%20information/Train%20version/index.md"
+  checked: 2026-11-30
+- id: mib3_standard
+  name:
+    en: "MIB3 Standard"
+    uk: "MIB3 Standard"
+  prefixes: ["MOI3", "CNS3"]
+  suppliers: ["lg", "preh_joynext"]
+  supported: false
+  sources:
+    - source: mibwiki_mirror
+      url: "https://github.com/LateAlways/mibwiki-mirror/blob/main/docs/General%20information/Train%20version/index.md"
+  checked: 2026-11-30
+  todo: "The wiki lists MOI3 under both LG and Preh/Joynext, so vagfix-core reports an unknown supplier for MOI3."
+- id: mib3_high
+  name:
+    en: "MIB3 High"
+    uk: "MIB3 High"
+  prefixes: ["MHI3"]
+  suppliers: ["aptiv"]
+  supported: false
+  sources:
+    - source: mibwiki_mirror
+      url: "https://github.com/LateAlways/mibwiki-mirror/blob/main/docs/General%20information/Train%20version/index.md"
+  checked: 2026-11-30
+- id: mib3_premium
+  name:
+    en: "MIB3 Premium"
+    uk: "MIB3 Premium"
+  prefixes: ["MPR3"]
+  suppliers: ["aptiv"]
+  supported: false
+  sources:
+    - source: mibwiki_mirror
+      url: "https://github.com/LateAlways/mibwiki-mirror/blob/main/docs/General%20information/Train%20version/index.md"
+  checked: 2026-11-30
+- id: mib3_basic
+  name:
+    en: "MIB3 Basic"
+    uk: "MIB3 Basic"
+  prefixes: ["MBA3"]
+  suppliers: ["aptiv"]
+  supported: false
+  sources:
+    - source: mibwiki_mirror
+      url: "https://github.com/LateAlways/mibwiki-mirror/blob/main/docs/General%20information/Train%20version/index.md"
+  checked: 2026-11-30
+- id: audi_mmi3g_basic
+  name:
+    en: "Audi MMI 3G Basic"
+    uk: "Audi MMI 3G Basic"
+  prefixes: ["BNAV"]
+  suppliers: ["unknown"]
+  supported: false
+  sources: []
+  checked: 2026-11-30
+  todo: "Prefixes come from the owner's task list (TASKS.md M1.1); no linked page states them. Supplier not stated. MMI3G-Toolkit covers 3G High and 3G+ but shows no trains."
+- id: audi_mmi3g_high
+  name:
+    en: "Audi MMI 3G High"
+    uk: "Audi MMI 3G High"
+  prefixes: ["HNAV"]
+  suppliers: ["unknown"]
+  supported: false
+  sources: []
+  checked: 2026-11-30
+  todo: "Prefixes come from the owner's task list (TASKS.md M1.1); no linked page states them. Supplier not stated. MMI3G-Toolkit covers 3G High and 3G+ but shows no trains."
+- id: audi_mmi3g_plus
+  name:
+    en: "Audi MMI 3G Plus"
+    uk: "Audi MMI 3G Plus"
+  prefixes: ["HN+", "HN+R"]
+  suppliers: ["unknown"]
+  supported: false
+  sources: []
+  checked: 2026-11-30
+  todo: "Prefixes come from the owner's task list (TASKS.md M1.1); no linked page states them. Supplier not stated. MMI3G-Toolkit covers 3G High and 3G+ but shows no trains."

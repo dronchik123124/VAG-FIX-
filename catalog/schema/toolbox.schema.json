@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dronchik123124/VAG-FIX-/main/catalog/schema/toolbox.schema.json",
+  "title": "Toolbox",
+  "description": "A community toolbox, downloaded from upstream at the user's request.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "repo",
+    "license",
+    "families",
+    "sources",
+    "checked"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repo": {
+      "$ref": "common.schema.json#/$defs/url"
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1,
+      "description": "SPDX expression, or a short description when the license is not SPDX."
+    },
+    "families": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/id"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "pinned": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "trains",
+          "version"
+        ],
+        "properties": {
+          "trains": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/train_pattern"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "asset": {
+      "oneOf": [
+        {
+          "const": "source_archive"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "release_asset"
+          ],
+          "properties": {
+            "release_asset": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Glob for the release asset name."
+            }
+          }
+        }
+      ]
+    },
+    "install_medium": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "media",
+        "filesystem"
+      ],
+      "properties": {
+        "media": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "sd",
+              "usb"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "filesystem": {
+          "$ref": "common.schema.json#/$defs/filesystem"
+        },
+        "min_size": {
+          "$ref": "common.schema.json#/$defs/bytes"
+        },
+        "max_size": {
+          "$ref": "common.schema.json#/$defs/bytes"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
+        }
+      }
+    },
+    "backup_markers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Path on the card that shows a unit backup is stored there."
+      },
+      "uniqueItems": true
+    },
+    "docs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/url"
+      },
+      "uniqueItems": true
+    },
+    "sources": {
+      "$ref": "common.schema.json#/$defs/citations"
+    },
+    "checked": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "todo": {
+      "$ref": "common.schema.json#/$defs/todo"
+    }
+  },
+  "examples": [
+    {
+      "id": "example_toolbox",
+      "name": "Example toolbox",
+      "repo": "https://github.com/example/toolbox",
+      "license": "MIT",
+      "families": [
+        "mib2_high"
+      ],
+      "pinned": [
+        {
+          "trains": [
+            "MHI2_*"
+          ],
+          "version": "1.0"
+        }
+      ],
+      "asset": {
+        "release_asset": "*.zip"
+      },
+      "install_medium": {
+        "media": [
+          "sd"
+        ],
+        "filesystem": "fat32",
+        "min_size": 1000000000,
+        "max_size": 32000000000,
+        "note": {
+          "en": "Example only.",
+          "uk": "Лише приклад."
+        }
+      },
+      "backup_markers": [
+        "backup/"
+      ],
+      "docs": [
+        "https://example.org/page"
+      ],
+      "sources": [
+        {
+          "url": "https://example.org/page"
+        }
+      ],
+      "checked": "2026-01-01",
+      "todo": "Example only."
+    },
+    {
+      "id": "example_source_toolbox",
+      "name": "Example",
+      "repo": "https://github.com/example/other",
+      "license": "MIT",
+      "families": [
+        "mib2_high"
+      ],
+      "asset": "source_archive",
+      "install_medium": {
+        "media": [
+          "sd",
+          "usb"
+        ],
+        "filesystem": "fat32"
+      },
+      "sources": [
+        {
+          "url": "https://example.org/page"
+        }
+      ],
+      "checked": "2026-01-01"
+    }
+  ]
+}

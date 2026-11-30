@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+.svelte-kit/
+build/
+node_modules/
+src/lib/paraglide/
+static/
+src/lib/ipc/bindings.ts
+lint-fixtures/

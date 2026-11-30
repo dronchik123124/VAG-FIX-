@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dronchik123124/VAG-FIX-/main/catalog/schema/build.schema.json",
+  "title": "Build",
+  "description": "One firmware build of a train.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "train",
+    "kind",
+    "number",
+    "sources",
+    "checked"
+  ],
+  "properties": {
+    "train": {
+      "$ref": "common.schema.json#/$defs/train_pattern"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "E",
+        "K",
+        "P",
+        "R",
+        "S"
+      ]
+    },
+    "number": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[0-9]{1,6}[TD]?$",
+      "description": "Digits as written, with the MIB2 Standard supplier letter if any."
+    },
+    "mu_version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^MU[0-9]{4}$"
+    },
+    "software_part_number": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[0-9A-Z]{3}(919360|906961)[A-Z]{0,3}$"
+    },
+    "released": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "sources": {
+      "$ref": "common.schema.json#/$defs/citations"
+    },
+    "checked": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "verified": {
+      "type": "boolean",
+      "default": false,
+      "description": "Set only by the owner."
+    },
+    "todo": {
+      "$ref": "common.schema.json#/$defs/todo"
+    }
+  },
+  "examples": [
+    {
+      "train": "MHI2_ER_XXX00",
+      "kind": "P",
+      "number": "0000",
+      "mu_version": "MU0000",
+      "software_part_number": "000919360A",
+      "released": "2026-01-01",
+      "sources": [
+        {
+          "url": "https://example.org/page"
+        }
+      ],
+      "checked": "2026-01-01",
+      "todo": "Example only."
+    }
+  ]
+}

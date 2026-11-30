@@ -1,0 +1,290 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dronchik123124/VAG-FIX-/main/catalog/schema/package.schema.json",
+  "title": "Package",
+  "description": "Something that can be downloaded and written to a drive. sources are download locations in the order to try; citations are the pages that state version, sizes and checksums.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "name",
+    "version",
+    "files",
+    "sources",
+    "compatible",
+    "medium",
+    "citations",
+    "checked"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "kind": {
+      "$ref": "common.schema.json#/$defs/package_kind"
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "size": {
+            "$ref": "common.schema.json#/$defs/bytes"
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "url"
+        ],
+        "properties": {
+          "source": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "url": {
+            "$ref": "common.schema.json#/$defs/url"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "compatible": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "trains"
+      ],
+      "properties": {
+        "trains": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/train_pattern"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "mu": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {
+              "min": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^MU[0-9]{4}$"
+              },
+              "max": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^MU[0-9]{4}$"
+              }
+            }
+          },
+          "uniqueItems": true
+        },
+        "hardware": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[0-9A-Z*?]+$"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "package"
+            ],
+            "properties": {
+              "package": {
+                "$ref": "common.schema.json#/$defs/id"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "min_build"
+            ],
+            "properties": {
+              "min_build": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[EKPRS][0-9]{1,6}[TD]?$"
+              }
+            }
+          }
+        ]
+      },
+      "uniqueItems": true
+    },
+    "medium": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "filesystem",
+        "mode"
+      ],
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": [
+            "toolbox",
+            "firmware",
+            "maps",
+            "extras"
+          ]
+        },
+        "filesystem": {
+          "$ref": "common.schema.json#/$defs/filesystem"
+        },
+        "min_size": {
+          "$ref": "common.schema.json#/$defs/bytes"
+        },
+        "cluster_size": {
+          "$ref": "common.schema.json#/$defs/bytes"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "format",
+            "clean"
+          ]
+        }
+      }
+    },
+    "procedure": {
+      "$ref": "common.schema.json#/$defs/procedure_id"
+    },
+    "expert_only": {
+      "type": "boolean",
+      "default": false
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/id"
+      },
+      "uniqueItems": true
+    },
+    "verified": {
+      "type": "boolean",
+      "default": false,
+      "description": "Set only by the owner."
+    },
+    "citations": {
+      "$ref": "common.schema.json#/$defs/citations"
+    },
+    "checked": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "todo": {
+      "$ref": "common.schema.json#/$defs/todo"
+    }
+  },
+  "examples": [
+    {
+      "id": "example_maps",
+      "kind": "maps",
+      "name": {
+        "en": "Example maps",
+        "uk": "Приклад карт"
+      },
+      "version": "0",
+      "files": [
+        {
+          "name": "example.7z",
+          "size": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "sources": [
+        {
+          "source": "example_archive",
+          "url": "https://example.org/page"
+        }
+      ],
+      "compatible": {
+        "trains": [
+          "MHI2_ER_*"
+        ],
+        "mu": [
+          {
+            "min": "MU0000",
+            "max": "MU9999"
+          }
+        ],
+        "hardware": [
+          "*035*"
+        ]
+      },
+      "requires": [
+        {
+          "package": "example_toolbox"
+        },
+        {
+          "min_build": "P0000"
+        }
+      ],
+      "medium": {
+        "role": "maps",
+        "filesystem": "fat32",
+        "min_size": 1,
+        "cluster_size": 4096,
+        "mode": "format"
+      },
+      "procedure": "example/install",
+      "expert_only": true,
+      "warnings": [
+        "example_issue"
+      ],
+      "citations": [
+        {
+          "url": "https://example.org/page"
+        }
+      ],
+      "checked": "2026-01-01",
+      "todo": "Example only."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "title": "Drives",
+  "error": { "drive_removed": "The drive was removed." },
+  "count": [{ "match": { "n=one": "{n} drive", "n=other": "{n} drives" } }]
+}

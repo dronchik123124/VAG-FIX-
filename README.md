@@ -8,7 +8,7 @@ Identify the unit, pick what to install, insert the drives. VAG FIX finds the ri
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 ![Status: planning](https://img.shields.io/badge/status-planning-lightgrey)
-![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-informational)
+![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS-informational)
 ![Built with Rust and Tauri](https://img.shields.io/badge/built%20with-Rust%20%2B%20Tauri%202-orange)
 
 [Plan](docs/PLAN.md) · [Sources](docs/SOURCES.md) · [Roadmap](#roadmap) · [Contributing](#contributing)
@@ -86,7 +86,7 @@ The catalog is a signed data bundle maintained in this repository and updated se
 | Interface | Svelte 5 + TypeScript, Lucide icons, light, dark and system themes |
 | Languages | English (default), Ukrainian |
 | AI | Anthropic Messages API, Claude Haiku 5.5 by default, key kept in the OS keychain |
-| Platforms | Windows, macOS, Linux |
+| Platforms | Windows, macOS |
 
 Details and the reasoning are in [docs/PLAN.md](docs/PLAN.md#7-architecture).
 

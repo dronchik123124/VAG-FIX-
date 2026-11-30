@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dronchik123124/VAG-FIX-/main/catalog/schema/source.schema.json",
+  "title": "Source",
+  "description": "A site or project VAG FIX downloads from, links to or learns from.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "url",
+    "kind",
+    "access",
+    "status",
+    "checked",
+    "robots_allowed"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "url": {
+      "$ref": "common.schema.json#/$defs/url"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "archive",
+        "official",
+        "toolbox",
+        "community",
+        "dataset"
+      ]
+    },
+    "access": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "browser",
+        "link_only"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "up",
+        "limited",
+        "down",
+        "stale",
+        "unchecked"
+      ]
+    },
+    "checked": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "robots_allowed": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "examples": [
+    {
+      "id": "example_archive",
+      "name": "Example archive",
+      "url": "https://example.org/page",
+      "kind": "archive",
+      "access": "browser",
+      "status": "limited",
+      "checked": "2026-01-01",
+      "robots_allowed": false,
+      "notes": "Example only."
+    }
+  ]
+}

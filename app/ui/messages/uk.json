@@ -1,0 +1,188 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "app_name": "VAG FIX",
+  "common": {
+    "close": "Закрити",
+    "copy": "Копіювати",
+    "copied": "Скопійовано",
+    "step_done": "Виконано",
+    "cancel": "Скасувати"
+  },
+  "nav": {
+    "label": "Основна навігація",
+    "garage": "Гараж",
+    "prepare": "Підготовка",
+    "library": "Бібліотека",
+    "drives": "Накопичувачі",
+    "guides": "Інструкції",
+    "assistant": "Асистент",
+    "settings": "Налаштування"
+  },
+  "garage": {
+    "subtitle": "Ваші автомобілі та їхні магнітоли.",
+    "empty_title": "Автомобілів ще немає",
+    "empty_body": "Додайте автомобіль, щоб дані його магнітоли були в одному місці.",
+    "add": "Додати авто",
+    "add_title": "Додати авто",
+    "edit_title": "Редагувати авто",
+    "form_subtitle": "Введіть дані з екрана магнітоли. Обов'язкові лише назва і трейн.",
+    "unit_title": "Магнітола",
+    "name": "Назва",
+    "name_hint": "Будь-яка назва, за якою ви впізнаєте авто.",
+    "name_required": "Введіть назву.",
+    "brand": "Марка",
+    "brand_none": "Не вказано",
+    "model": "Модель",
+    "year": "Рік",
+    "year_invalid": "Введіть рік від {min} до {max}.",
+    "train": "Трейн",
+    "train_hint": "Трейн програмного забезпечення з інформації про версію на магнітолі.",
+    "mu_version": "Версія MU",
+    "mu_version_hint": "Необов'язково, наприклад MU1329.",
+    "hardware_part_number": "Апаратний номер деталі",
+    "hardware_part_number_hint": "Необов'язково, з наклейки на магнітолі.",
+    "notes": "Нотатки",
+    "save": "Зберегти авто",
+    "decoded_label": "Розшифрований трейн",
+    "decoded_family": "Сімейство",
+    "decoded_supplier": "Виробник",
+    "decoded_region": "Регіон",
+    "decoded_brand": "Варіант марки",
+    "decoded_platform": "Платформа",
+    "decoded_build": "Збірка",
+    "decoded_raw": "Не розшифровано",
+    "unsupported_title": "Розпізнано, але ще не підтримується",
+    "unsupported_body": "VAG FIX розпізнає магнітоли {family}, але поки не вміє готувати для них накопичувачі.",
+    "where_title": "Де це знайти?",
+    "where_generic": "Трейн показано на екрані версії програмного забезпечення магнітоли. Як його відкрити, залежить від марки та магнітоли. Покрокові інструкції з'являться в розділі «Інструкції».",
+    "where_open_guides": "Відкрити інструкції",
+    "where_sources": "Джерела:",
+    "where_source": "Джерело {number}",
+    "status_up_to_date": "Актуальна прошивка",
+    "status_newer_known": "Відома новіша прошивка: {build}",
+    "status_no_data": "Для цього трейну ще немає даних",
+    "prepare": "Підготувати",
+    "prepare_later": "Підготовка накопичувачів з'явиться в наступній версії.",
+    "edit": "Редагувати",
+    "delete": "Видалити",
+    "lookup_mib_helper": "Шукати на mib-helper.com",
+    "lookup_mib_vault": "Шукати на MIB Vault",
+    "delete_title": "Видалити {name}?",
+    "delete_body": "Авто та його дані буде видалено з гаража. Цю дію не можна скасувати.",
+    "delete_confirm": "Видалити авто"
+  },
+  "prepare": {
+    "subtitle": "Покрокова підготовка накопичувача до оновлення.",
+    "empty_title": "Поки що нічого готувати",
+    "empty_body": "Спершу додайте автомобіль у гараж, а потім підготуйте для нього накопичувач тут."
+  },
+  "library": {
+    "subtitle": "Завантажені прошивки, тулбокси та дані.",
+    "empty_title": "Бібліотека порожня",
+    "empty_body": "Тут з'являться прошивки, тулбокси та карти, які ви завантажите."
+  },
+  "drives": {
+    "subtitle": "USB-накопичувачі та SD-карти, підключені до цього комп'ютера.",
+    "empty_title": "Накопичувачів не знайдено",
+    "empty_body": "Вставте USB-накопичувач або SD-карту, і вони з'являться тут."
+  },
+  "guides": {
+    "subtitle": "Інструкції для вашої прошивки.",
+    "empty_title": "Інструкцій ще немає",
+    "empty_body": "Тут з'являться покрокові інструкції для вашої прошивки."
+  },
+  "assistant": {
+    "subtitle": "Пояснення до нотаток прошивок і тем на форумах.",
+    "empty_title": "Асистент поки недоступний",
+    "empty_body": "Він пояснюватиме нотатки до випусків та інструкції з посиланнями на кожне джерело."
+  },
+  "settings": {
+    "subtitle": "Вигляд і мова.",
+    "appearance": "Вигляд",
+    "theme": "Тема",
+    "theme_system": "Як у системі",
+    "theme_light": "Світла",
+    "theme_dark": "Темна",
+    "language": "Мова",
+    "language_en": "English",
+    "language_uk": "Українська"
+  },
+  "error": {
+    "unknown": "Щось пішло не так. Спробуйте ще раз.",
+    "settings_unavailable": "Не вдалося відкрити налаштування. Перезапустіть застосунок і спробуйте ще раз.",
+    "settings_save_failed": "Не вдалося зберегти налаштування. Перевірте, чи є вільне місце на диску, і спробуйте ще раз.",
+    "train_empty": "Введіть трейн.",
+    "train_empty_part": "Частина {position} трейну порожня. Перевірте, чи немає подвійного або зайвого підкреслення в кінці.",
+    "train_missing_region": "Трейн неповний: бракує регіону.",
+    "train_missing_brand": "Трейн неповний: бракує варіанта марки.",
+    "train_missing_platform": "Трейн неповний: бракує платформи.",
+    "train_missing_build": "Трейн неповний: бракує збірки.",
+    "train_missing_prefix": "Трейн неповний: бракує префікса.",
+    "train_missing_whole": "Трейн неповний.",
+    "train_too_many_parts": "У трейні більше частин, ніж очікувалося. Звірте його з екраном магнітоли.",
+    "train_unknown_prefix": "«{value}» не є відомим префіксом трейну. Перевірте першу частину трейну.",
+    "train_invalid_region": "«{value}» не є коректним регіоном.",
+    "train_invalid_brand": "«{value}» не є коректним варіантом марки.",
+    "train_invalid_platform": "«{value}» не є коректною платформою. Має бути PQ або ZR.",
+    "train_invalid_build": "«{value}» не є коректною збіркою. Збірка складається з літери та цифр, наприклад P3301.",
+    "mu_version_invalid": "Введіть версію MU як MU і чотири цифри або лише чотири цифри.",
+    "hardware_part_number_invalid": "Це не схоже на номер деталі магнітоли. Посередині має бути 035, наприклад 3Q0035846A.",
+    "garage_name_required": "Введіть назву авто.",
+    "garage_invalid_train": "Трейн некоректний. Звірте його з екраном магнітоли.",
+    "garage_invalid_year": "Введіть рік від {min} до {max}.",
+    "garage_invalid_mu_version": "Версія MU некоректна.",
+    "garage_invalid_hardware_part_number": "Апаратний номер деталі некоректний.",
+    "garage_not_found": "Цього авто вже немає в гаражі.",
+    "garage_read_failed": "Не вдалося прочитати гараж. Перезапустіть застосунок і спробуйте ще раз.",
+    "garage_save_failed": "Не вдалося зберегти авто. Перевірте, чи є вільне місце на диску, і спробуйте ще раз.",
+    "garage_newer_version": "Гараж збережено новішою версією VAG FIX. Оновіть застосунок, щоб відкрити його."
+  },
+  "example_drive_count": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{count} накопичувач",
+        "countPlural=few": "{count} накопичувачі",
+        "countPlural=many": "{count} накопичувачів",
+        "countPlural=other": "{count} накопичувача"
+      }
+    }
+  ],
+  "catalog": {
+    "development": "Тестовий каталог",
+    "development_hint": "Непідписаний каталог, зібраний з даних репозиторію. Релізні збірки використовують підписаний каталог."
+  },
+  "brand": {
+    "volkswagen": "Volkswagen",
+    "skoda": "Škoda",
+    "seat": "SEAT",
+    "cupra": "CUPRA",
+    "audi": "Audi"
+  },
+  "supplier": {
+    "panasonic": "Panasonic",
+    "harman": "Harman",
+    "harman_aisin": "Harman, Aisin",
+    "lg": "LG",
+    "technisat_preh": "Technisat/Preh",
+    "delphi": "Delphi",
+    "aptiv": "Aptiv",
+    "alpine": "Alpine",
+    "preh_joynext": "Preh/Joynext",
+    "unknown": "Не видно з трейну"
+  },
+  "region": {
+    "eu": "Європа",
+    "er": "Європа та решта світу",
+    "us": "США",
+    "nar": "Північна Америка",
+    "cn": "Китай",
+    "jp": "Японія",
+    "kr": "Південна Корея",
+    "tw": "Тайвань",
+    "roa": "Решта Азії",
+    "row": "Решта світу",
+    "as": "Азія"
+  }
+}

@@ -26,6 +26,10 @@ Thumbs.db
 # Kept local only
 CLAUDE.md
 docs/PLAN.md
+docs/TASKS.md
 
 # Local Claude Code config
 .claude/
+
+# Catalog secret keys must never be committed
+catalog/keys/*.key

@@ -1,0 +1,14 @@
+id: find-train/generic
+title:
+  en: Find the train
+  uk: Знайдіть трейн
+steps:
+  - id: look
+    type: check
+    text:
+      en: Look at the screen.
+      uk: Подивіться на екран.
+    sources: [https://example.org/steps]
+sources:
+  - url: https://example.org/steps
+checked: 2026-11-30

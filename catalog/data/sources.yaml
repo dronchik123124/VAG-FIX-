@@ -1,0 +1,438 @@
+# Every source in docs/SOURCES.md (last full review 2026-11-30).
+# robots_allowed is true only where SOURCES.md says automated access is allowed
+# (GitHub, driver.top, the forums); everything else stays false until checked.
+# Not here: excluded sources, ad-hoc MEGA/Google Drive links, myAudi, mibspeedcam
+# and the Telegram/Discord groups, because SOURCES.md gives them no URL or bars them.
+
+- id: mibsolution
+  name: "MIB Solution"
+  url: "https://mibsolution.one"
+  kind: archive
+  access: browser
+  status: down
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "FileRun archive, root MQB_Solution/. Cloudflare error 1033 since 2026-10-22; earlier outages April and October 2025. Public guest login, no checksums, no API. Last good archive.org capture 2026-09-20. robots.txt not checked."
+- id: mibvault
+  name: "MIB Vault"
+  url: "https://mibvault.com"
+  kind: archive
+  access: browser
+  status: limited
+  checked: 2026-11-30
+  robots_allowed: true
+  notes: "MIB1 to MIB3, about 1.8 TB, unknown operator. 3 downloads a day anonymous, 25 with a free account. Vercel bot checkpoint: never automate around it. Per-train pages /firmware/<TRAIN>, part-number pages /part/<PN>. robots.txt disallows /api/ and /search."
+- id: mibvault_wiki
+  name: "MIB wiki mirror on MIB Vault"
+  url: "https://mibvault.com/wiki"
+  kind: community
+  access: browser
+  status: limited
+  checked: 2026-11-30
+  robots_allowed: true
+  notes: "Train prefixes, supplier mapping, conversion notes. The original mibwiki.one is excluded (robots.txt disallows all agents)."
+- id: web_archive_mibsolution
+  name: "Internet Archive captures of MIB Solution"
+  url: "https://web.archive.org/cdx/search/cdx?url=mibsolution.one*"
+  kind: archive
+  access: link_only
+  status: up
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "Fragments of the MIB Solution listings, useful for reconstructing folder structure. Not a usable mirror. robots.txt not checked."
+- id: audi_sd_creator
+  name: "Audi SD Creator / Mirror Server"
+  url: "https://static.nhtsa.gov/odi/tsbs/2024/MC-10254057-0001.pdf"
+  kind: official
+  access: link_only
+  status: unchecked
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "Official Audi updates, dealer-only. The URL is TSB MC-10254057, which describes it; the tool itself has no public URL."
+- id: mib_helper
+  name: "MIB Helper (mib-helper.com)"
+  url: "https://mib-helper.com"
+  kind: community
+  access: link_only
+  status: up
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "Decodes a train, shows latest official and possible firmware, map packages, station logo database and POI links. Public beta v0.12.2 by forum user mr-fix. No API, no export, All Rights Reserved, robots.txt returns 403. Per-train URL https://mib-helper.com/index.php?train=<TRAIN>. Parts called out of date by a seatcupra.net moderator."
+- id: mibwiki_mirror
+  name: "MIB wiki mirror on GitHub"
+  url: "https://github.com/LateAlways/mibwiki-mirror"
+  kind: community
+  access: auto
+  status: up
+  checked: 2026-11-30
+  robots_allowed: true
+  notes: "GitHub mirror of mibwiki.one: train version page, RSDB pages, database versions, schema notes. No license stated."
+- id: mib_toolbox
+  name: "M.I.B. - More Incredible Bash"
+  url: "https://github.com/Mr-MIBonk/M.I.B._More-Incredible-Bash"
+  kind: toolbox
+  access: auto
+  status: up
+  checked: 2026-11-30
+  robots_allowed: true
+  notes: "GPL-2.0 plus not for commercial use: download from upstream on request, never bundle. V3.6.0 stable (2023-06-08), V3.8.0 pre-release (2026-10-07)."
+- id: mib_toolbox_wiki
+  name: "M.I.B. wiki"
+  url: "https://github.com/Mr-MIBonk/M.I.B._More-Incredible-Bash/wiki"
+  kind: community
+  access: auto
+  status: up
+  checked: 2026-11-30
+  robots_allowed: true
+  notes: "Install steps, key combinations, SWDL error tables, recovery. Wiki license unverified."
+- id: jilleb_mib2_toolbox
+  name: "jilleb/mib2-toolbox"
+  url: "https://github.com/jilleb/mib2-toolbox"
+  kind: toolbox
+  access: auto
+  status: up
+  checked: 2026-11-30
+  robots_allowed: true
+  notes: "MIT. v4.1 (2021-02-27); master is V4.11, pushed 2026-08-24. Wiki and FAQ cover MIB2 High procedures."
+- id: olli991_toolbox
+  name: "olli991/mib-std2-pq-zr-toolbox"
+  url: "https://github.com/olli991/mib-std2-pq-zr-toolbox"
+  kind: toolbox
+  access: auto
+  status: up
+  checked: 2026-11-30
+  robots_allowed: true
+  notes: "MIT. v1.5.1 (2026-11-03). Wiki covers MST2 procedures and troubleshooting."
+- id: jilleb_mib1_toolbox
+  name: "jilleb/mib1-toolbox"
+  url: "https://github.com/jilleb/mib1-toolbox"
+  kind: toolbox
+  access: auto
+  status: up
+  checked: 2026-11-30
+  robots_allowed: true
+  notes: "MIT. No releases; last push 2020-05-27."
+- id: jilleb_mib3_toolbox
+  name: "jilleb/mib3-toolbox"
+  url: "https://github.com/jilleb/mib3-toolbox"
+  kind: toolbox
+  access: auto
+  status: up
+  checked: 2026-11-30
+  robots_allowed: true
+  notes: "MIT. No releases; last push 2026-08-24. Research scripts, not an installable toolbox."
+- id: mmi3g_toolkit
+  name: "dspl1236/MMI3G-Toolkit"
+  url: "https://github.com/dspl1236/MMI3G-Toolkit"
+  kind: toolbox
+  access: auto
+  status: up
+  checked: 2026-11-30
+  robots_allowed: true
+  notes: "MIT. Payload pre-releases only (2026-04-25). Has a web card builder."
+- id: mh2p_sd_modkit
+  name: "LawPaul/MH2p_SD_ModKit"
+  url: "https://github.com/LawPaul/MH2p_SD_ModKit"
+  kind: toolbox
+  access: auto
+  status: up
+  checked: 2026-11-30
+  robots_allowed: true
+  notes: "CC BY-NC-SA 4.0: download from upstream on request, never bundle. No releases; last push 2025-03-04. Web bundle builder."
+- id: q3team_mh2p_gem
+  name: "t0chk/Q3Team-MH2p-GEM"
+  url: "https://github.com/t0chk/Q3Team-MH2p-GEM"
+  kind: toolbox
+  access: auto
+  status: up
+  checked: 2026-11-30
+  robots_allowed: true
+  notes: "CC BY-NC-SA 4.0: download from upstream on request, never bundle. 3.7.0 (2026-02-08)."
+- id: superkolos_audi_toolbox
+  name: "superkolos/Audi-MIB2-Toolbox"
+  url: "https://github.com/superkolos/Audi-MIB2-Toolbox"
+  kind: toolbox
+  access: auto
+  status: up
+  checked: 2026-11-30
+  robots_allowed: true
+  notes: "CC0-1.0. No releases; last push 2021."
+- id: harman_f_aio_template
+  name: "harman-f/MHI2_MIB2_AIO_FW_Update_Template"
+  url: "https://github.com/harman-f/MHI2_MIB2_AIO_FW_Update_Template"
+  kind: community
+  access: auto
+  status: up
+  checked: 2026-11-30
+  robots_allowed: true
+  notes: "GPL-2.0. Package structure and metainfo2.txt checksum model, used for verification."
+- id: harman_f_firmware_toolkit
+  name: "harman-f/MHI2-MHI2Q-MH2P-Firmware-Toolkit"
+  url: "https://github.com/harman-f/MHI2-MHI2Q-MH2P-Firmware-Toolkit"
+  kind: community
+  access: auto
+  status: up
+  checked: 2026-11-30
+  robots_allowed: true
+  notes: "GPL-2.0. Package structure and metainfo2.txt checksum model, used for verification."
+- id: myvolkswagen_maps
+  name: "myVolkswagen map update (Ukrainian page)"
+  url: "https://myvolkswagen.net/ua/uk/myvolkswagen/navigation-map-update.html"
+  kind: official
+  access: link_only
+  status: unchecked
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "VW maps. Needs a Volkswagen ID and the VIN."
+- id: skoda_update_portal
+  name: "Skoda Update Portal"
+  url: "https://updateportal.skoda-auto.com/"
+  kind: official
+  access: link_only
+  status: unchecked
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "Amundsen, Columbus, MIB3 maps. VIN only."
+- id: vw_maps_files
+  name: "Volkswagen map files"
+  url: "https://navigation-maps.volkswagen.com/vw-maps/"
+  kind: official
+  access: auto
+  status: unchecked
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "Direct public files for VW MIB2 STD and High. SOURCES.md gives host and path without a scheme; https is assumed. robots.txt not checked."
+- id: vw_maps_cdn
+  name: "Volkswagen map CDN (Lighthouse Labs)"
+  url: "https://vw-maps-cdn.lighthouselabs.eu"
+  kind: official
+  access: auto
+  status: unchecked
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "Direct public files for VW MIB2 STD and High. SOURCES.md gives the host without a scheme; https is assumed. robots.txt not checked."
+- id: skoda_maps_blob
+  name: "Skoda map files (Azure blob)"
+  url: "https://updateportalmaps.blob.core.windows.net/maps/"
+  kind: official
+  access: auto
+  status: unchecked
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "Direct public files for Skoda. SOURCES.md gives host and path without a scheme; https is assumed."
+- id: skoda_maps_cdn
+  name: "Skoda infotainment CDN"
+  url: "https://infotainment-cdn.skoda-auto.com/base/maps/"
+  kind: official
+  access: auto
+  status: unchecked
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "Direct public files for Skoda. SOURCES.md gives host and path without a scheme; https is assumed."
+- id: seat_maps
+  name: "SEAT map updates"
+  url: "https://www.seat.co.uk/owners/about-my-car/map-updates/how-to-update-navi-system"
+  kind: official
+  access: link_only
+  status: unchecked
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "Navi System, Navi System Plus. Free."
+- id: cupra_maps
+  name: "CUPRA map updates"
+  url: "https://www.cupra.com/en/owners/navigation-map-updates/how-to-update"
+  kind: official
+  access: link_only
+  status: unchecked
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "Navi System, Navi System Plus. Free."
+- id: vw_guide_discover_pro_2023
+  name: "VW guide: Discover Pro, January 2023"
+  url: "https://app-connect.volkswagen.com/mapupdates/manuals/Discover_Pro_Januar_2023.pdf"
+  kind: official
+  access: auto
+  status: unchecked
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "Official map install guide: card of at least 64 GB, up to 4 hours with the ignition on, resumes after interruption, warns about hidden macOS files."
+- id: vw_guide_discover_media_gen2
+  name: "VW guide: Discover Media Gen.2, November 2020"
+  url: "https://app-connect.volkswagen.com/mapupdates/manuals/Discover_Media_Gen.2_November_2020.pdf"
+  kind: official
+  access: auto
+  status: unchecked
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "Official map install guide: FAT32 with 4096-byte clusters, only approved SD cards, macOS hidden files break recognition."
+- id: vw_guide_discover_pro_gen3
+  name: "VW guide: Discover Pro Gen.3"
+  url: "https://www.myvolkswagen.net/weatweb/feature-apps/nmu/assets/installationGuides/en/discoverProGen3-en-202045.pdf"
+  kind: official
+  access: auto
+  status: unchecked
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "Official map install guide: USB-C stick of at least 32 GB, exFAT or NTFS, installs in the background."
+- id: poi_ua
+  name: "MIB: POI та Камери швидкості (t.me/poi_ua)"
+  url: "https://t.me/poi_ua"
+  kind: community
+  access: link_only
+  status: up
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "Ukrainian POI and speed cameras for MIB1, MIB2, RNS510. No license stated. Active (last post 2026-10-27). Link only until the maintainer agrees to more."
+- id: openstreetmap
+  name: "OpenStreetMap"
+  url: "https://www.openstreetmap.org/copyright"
+  kind: dataset
+  access: auto
+  status: unchecked
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "ODbL. highway=speed_camera, fuel stations, EV chargers. robots.txt not checked."
+- id: mapatlas_camera_index
+  name: "MapAtlas European Camera Index"
+  url: "https://mapatlas.eu/camera-index"
+  kind: dataset
+  access: link_only
+  status: stale
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "CC BY 4.0. Speed cameras, 348 in Ukraine. Snapshot from 2024-05-21."
+- id: open_charge_map
+  name: "Open Charge Map"
+  url: "https://openchargemap.org/site/about/terms"
+  kind: dataset
+  access: auto
+  status: unchecked
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "CC BY 4.0 for user data; imported third-party data keeps its own terms."
+- id: scdb
+  name: "SCDB.info"
+  url: "https://www.scdb.info/en/plugin-vw/"
+  kind: dataset
+  access: link_only
+  status: unchecked
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "Paid, private use only, cannot be bundled. Users may buy it and let VAG FIX write the file they downloaded."
+- id: poibase
+  name: "POIbase"
+  url: "https://www.poibase.com/en/compatible-systems/vw/"
+  kind: dataset
+  access: link_only
+  status: unchecked
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "POI and cameras, account required. Notes which units support personal POI."
+- id: mypois
+  name: "jimmyH/mypois"
+  url: "https://github.com/jimmyH/mypois"
+  kind: community
+  access: auto
+  status: up
+  checked: 2026-11-30
+  robots_allowed: true
+  notes: "Personal POI format reference. GPL-2.0, last push 2019: implement from its documentation, never reuse its code."
+- id: phonostar_vw_logos
+  name: "phonostar VW logo database"
+  url: "https://www.phonostar.de/vw"
+  kind: official
+  access: link_only
+  status: up
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "Official logo database for MIB2 (MQB2) and MIB3 (MQB3), VW radio systems only. MQB2_Europe_v1.10.70.zip, 103 MB, 2026-10-15."
+- id: skoda_radio_logos_ukr
+  name: "Skoda radio logo pack UKR"
+  url: "https://updateportal.skoda-auto.com/Download/RadioLogos/UKR_20200331.zip"
+  kind: official
+  access: link_only
+  status: unchecked
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "Image pack for manual import, Skoda terms, 2020 data that predates 2022 rebrands. Contents not checked."
+- id: fmdx_maps
+  name: "FM-DX maps API"
+  url: "https://maps.fmdx.org/api/?qth=50.45,30.52"
+  kind: dataset
+  access: auto
+  status: up
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "Transmitters with PI, frequency and PS name; license unstated. 1,937 active entries, 1,015 with a real PI, 226 distinct PI values. Russian 7xxx PI codes in occupied territories must be filtered out."
+- id: tef_noobish_logos
+  name: "tef.noobish.eu logos (UKR)"
+  url: "https://tef.noobish.eu/logos/UKR/"
+  kind: dataset
+  access: link_only
+  status: up
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "About 280 logos keyed by PI, unlicensed, includes occupation stations. Reference only."
+- id: radio_browser
+  name: "radio-browser"
+  url: "https://api.radio-browser.info/"
+  kind: dataset
+  access: auto
+  status: up
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "Station names and logo URLs, data license unstated. 292 Ukrainian stations, 168 with logos. No PI or frequency."
+- id: worlddab_ukraine
+  name: "WorldDAB Ukraine"
+  url: "https://www.worlddab.org/countries/ukraine/multiplexes"
+  kind: dataset
+  access: link_only
+  status: up
+  checked: 2026-11-30
+  robots_allowed: false
+  notes: "DAB+ multiplexes: Kyiv 11D, 14 services. DAB SId country nibble 6, ECC E4."
+- id: radio_logos_belarus
+  name: "radio-logos-belarus"
+  url: "https://github.com/dzmitry-rudnouski/radio-logos-belarus"
+  kind: community
+  access: auto
+  status: up
+  checked: 2026-11-30
+  robots_allowed: true
+  notes: "Example logo pack, no license. Template: 160x120, 8-bit RGBA."
+- id: driver_top
+  name: "driver.top"
+  url: "https://driver.top/exp/470587/"
+  kind: community
+  access: auto
+  status: up
+  checked: 2026-11-30
+  robots_allowed: true
+  notes: "Ukrainian. Server-rendered, all comments in the first page load. All rights reserved: summarise and link, ask before embedding photos (t.me/Drivertop), do not store commenter names. Related posts: /blog/702844/, /exp/564904/, /exp/629003/, /blog/517032/, /blog/591074/."
+- id: seatcupra
+  name: "seatcupra.net forums"
+  url: "https://www.seatcupra.net/forums/"
+  kind: community
+  access: auto
+  status: up
+  checked: 2026-11-30
+  robots_allowed: true
+  notes: "Map release tracking (MIB2 maps resource, MIB3 thread), MIB2 STD threads. Terms unverified."
+- id: briskoda
+  name: "briskoda.net forums"
+  url: "https://www.briskoda.net/forums/"
+  kind: community
+  access: auto
+  status: up
+  checked: 2026-11-30
+  robots_allowed: true
+  notes: "Skoda units. Terms unverified."
+- id: ross_tech_forums
+  name: "Ross-Tech forums"
+  url: "https://forums.ross-tech.com/"
+  kind: community
+  access: auto
+  status: up
+  checked: 2026-11-30
+  robots_allowed: true
+  notes: "Adaptation channels, fault codes. Allowed except SEO bots; users keep copyright."

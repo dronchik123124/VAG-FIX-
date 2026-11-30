@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dronchik123124/VAG-FIX-/main/catalog/schema/note.schema.json",
+  "title": "Note",
+  "description": "Short reviewed facts shown next to a unit or package.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "points",
+    "checked"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "applies_to": {
+      "$ref": "common.schema.json#/$defs/applies_to"
+    },
+    "points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "source"
+        ],
+        "properties": {
+          "text": {
+            "$ref": "common.schema.json#/$defs/text"
+          },
+          "source": {
+            "$ref": "common.schema.json#/$defs/url"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "reviewed_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewed_on": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "checked": {
+      "$ref": "common.schema.json#/$defs/date"
+    }
+  },
+  "examples": [
+    {
+      "id": "example_note",
+      "applies_to": {
+        "families": [
+          "mib2_high"
+        ]
+      },
+      "points": [
+        {
+          "text": {
+            "en": "Example only.",
+            "uk": "Лише приклад."
+          },
+          "source": "https://example.org/page"
+        }
+      ],
+      "reviewed_by": "owner",
+      "reviewed_on": "2026-01-01",
+      "checked": "2026-01-01"
+    }
+  ]
+}

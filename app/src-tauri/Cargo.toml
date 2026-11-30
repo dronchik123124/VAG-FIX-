@@ -1,0 +1,43 @@
+[package]
+name = "vagfix-app"
+description = "VAG FIX desktop app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+name = "vagfix_app"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+vagfix-catalog = { version = "0.1.0", path = "../../crates/catalog", features = ["compile"] }
+
+[dependencies]
+tauri = { version = "2.13", features = [] }
+tauri-plugin-opener = "2.7"
+tauri-plugin-single-instance = "2.5"
+tauri-plugin-store = "2.5"
+tauri-specta = { version = "=2.0.0-rc.29", features = ["derive", "typescript"] }
+specta = { version = "=2.0.0-rc.28", features = ["derive"] }
+specta-typescript = "0.0.15"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sys-locale = "0.3"
+thiserror = "2"
+vagfix-catalog = { version = "0.1.0", path = "../../crates/catalog", features = ["specta", "update"] }
+vagfix-core = { version = "0.1.0", path = "../../crates/core" }
+tokio = { version = "1.54.1", features = ["time"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", default-features = false, features = ["fmt", "ansi", "std"] }
+uuid = { version = "1.29.3", features = ["v4"] }
+time = { version = "0.3.55", features = ["formatting"] }
+
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+tempfile = "3.27.0"

@@ -1,0 +1,46 @@
+mod boot;
+mod catalog;
+mod error;
+mod garage;
+mod identify;
+mod ipc;
+mod locale;
+mod settings;
+mod theme;
+
+use tauri::Manager;
+
+pub use error::{CommandError, CommandResult};
+
+pub fn run() {
+    let _ = tracing_subscriber::fmt()
+        .with_writer(std::io::stderr)
+        .try_init();
+    let builder = ipc::builder();
+
+    let result = tauri::Builder::default()
+        // Must be registered first so a second launch exits before other plugins start.
+        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
+            if let Some(window) = app.get_webview_window("main") {
+                let _ = window.unminimize();
+                let _ = window.show();
+                let _ = window.set_focus();
+            }
+        }))
+        .plugin(tauri_plugin_store::Builder::new().build())
+        .plugin(tauri_plugin_opener::init())
+        .invoke_handler(builder.invoke_handler())
+        .setup(move |app| {
+            builder.mount_events(app);
+            catalog::init(app.handle())?;
+            garage::init(app.handle())?;
+            boot::create_main_window(app)?;
+            Ok(())
+        })
+        .run(tauri::generate_context!());
+
+    if let Err(err) = result {
+        eprintln!("VAG FIX failed to start: {err}");
+        std::process::exit(1);
+    }
+}

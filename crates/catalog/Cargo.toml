@@ -1,0 +1,39 @@
+[package]
+name = "vagfix-catalog"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+jsonschema = { version = "0.63.2", default-features = false, optional = true }
+minisign-verify = "0.3.0"
+reqwest = { version = "0.13.5", optional = true }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+serde_path_to_error = { version = "0.1.20", optional = true }
+serde_yaml_ng = { version = "0.10.0", optional = true }
+specta = { version = "=2.0.0-rc.28", features = ["derive"], optional = true }
+thiserror = "2.0.21"
+vagfix-core = { version = "0.1.0", path = "../core" }
+
+[features]
+# JSON Schema validation of catalog data, used by xtask.
+schema = ["dep:jsonschema"]
+# TypeScript types for the app's IPC bindings.
+specta = ["dep:specta"]
+# Reading the YAML sources in catalog/data, used by xtask and the app build script.
+compile = ["dep:serde_yaml_ng", "dep:serde_path_to_error"]
+# Downloading signed catalog updates, used by the app.
+update = ["dep:reqwest"]
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+jsonschema = { version = "0.63.2", default-features = false }
+minisign = "0.10.0"
+serde_path_to_error = "0.1.20"
+tempfile = "3.27.0"
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread", "net", "io-util"] }

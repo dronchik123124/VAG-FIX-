@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dronchik123124/VAG-FIX-/main/catalog/schema/procedure.schema.json",
+  "title": "Procedure",
+  "description": "Instructions as data, rendered by the guide engine.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "steps",
+    "sources",
+    "checked"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/procedure_id"
+    },
+    "title": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "applies_to": {
+      "$ref": "common.schema.json#/$defs/applies_to"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "$ref": "procedure.schema.json#/$defs/step"
+      },
+      "minItems": 1
+    },
+    "sources": {
+      "$ref": "common.schema.json#/$defs/citations"
+    },
+    "checked": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "verified": {
+      "type": "boolean",
+      "default": false,
+      "description": "Set only by the owner."
+    },
+    "todo": {
+      "$ref": "common.schema.json#/$defs/todo"
+    }
+  },
+  "examples": [
+    {
+      "id": "example/find",
+      "title": {
+        "en": "Example",
+        "uk": "Приклад"
+      },
+      "applies_to": {
+        "families": [
+          "mib2_high"
+        ],
+        "trains": [
+          "MHI2_*"
+        ],
+        "brands": [
+          "volkswagen"
+        ],
+        "package_kinds": [
+          "firmware"
+        ]
+      },
+      "steps": [
+        {
+          "id": "open",
+          "type": "menu_path",
+          "text": {
+            "en": "Open the menu.",
+            "uk": "Відкрийте меню."
+          },
+          "detail": {
+            "en": "Example only.",
+            "uk": "Лише приклад."
+          },
+          "menu": [
+            "Example"
+          ],
+          "duration": 1,
+          "image": "example_image",
+          "when": {
+            "packages": [
+              "example_maps"
+            ],
+            "families": [
+              "mib2_high"
+            ],
+            "trains": [
+              "MHI2_*"
+            ],
+            "expert": false
+          },
+          "sources": [
+            "https://example.org/page"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://example.org/page"
+        }
+      ],
+      "checked": "2026-01-01",
+      "todo": "Example only."
+    }
+  ],
+  "$defs": {
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "text",
+        "sources"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "prepare",
+            "car_action",
+            "menu_path",
+            "wait",
+            "check",
+            "warning",
+            "decision"
+          ]
+        },
+        "text": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "detail": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "menu": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Menu item exactly as the unit shows it."
+          }
+        },
+        "duration": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Minutes."
+        },
+        "image": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "when": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "packages": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "uniqueItems": true
+            },
+            "families": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "uniqueItems": true
+            },
+            "trains": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/train_pattern"
+              },
+              "uniqueItems": true
+            },
+            "expert": {
+              "type": "boolean"
+            }
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/url"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

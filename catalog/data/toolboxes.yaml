@@ -1,0 +1,139 @@
+# Toolboxes from docs/SOURCES.md. Versions are pinned per train range in M4.4.
+# Size limits stay in the note text until a source gives exact values.
+
+- id: mib_toolbox
+  name: M.I.B. - More Incredible Bash
+  repo: https://github.com/Mr-MIBonk/M.I.B._More-Incredible-Bash
+  license: GPL-2.0 with a non-commercial clause
+  families: [mib1_high, mib2_high, mib25_high]
+  install_medium:
+    media: [sd]
+    filesystem: fat32
+    note:
+      en: Full-size SD card, FAT32, in slot SD1.
+      uk: Повнорозмірна SD-карта, FAT32, у слоті SD1.
+  docs:
+    - https://github.com/Mr-MIBonk/M.I.B._More-Incredible-Bash/wiki
+  sources:
+    - source: mib_toolbox
+      url: https://github.com/Mr-MIBonk/M.I.B._More-Incredible-Bash
+  checked: 2026-11-30
+  todo: SOURCES.md lists MHIG, MHI2 and MHI2Q; mib25_high is included because vagfix-core files MHI2 VWG13 trains there.
+
+- id: jilleb_mib2_toolbox
+  name: jilleb/mib2-toolbox
+  repo: https://github.com/jilleb/mib2-toolbox
+  license: MIT
+  families: [mib2_high, mib25_high]
+  install_medium:
+    media: [sd]
+    filesystem: fat32
+    note:
+      en: SD card, FAT32, larger than 1 GB.
+      uk: SD-карта, FAT32, понад 1 ГБ.
+  sources:
+    - source: jilleb_mib2_toolbox
+      url: https://github.com/jilleb/mib2-toolbox
+  checked: 2026-11-30
+
+- id: olli991_toolbox
+  name: olli991/mib-std2-pq-zr-toolbox
+  repo: https://github.com/olli991/mib-std2-pq-zr-toolbox
+  license: MIT
+  families: [mib2_standard]
+  install_medium:
+    media: [sd, usb]
+    filesystem: fat32
+    note:
+      en: SD card, FAT32, larger than 1 GB. Some methods use a USB drive. Technisat/Preh units only, not Delphi.
+      uk: SD-карта, FAT32, понад 1 ГБ. Для деяких способів потрібен USB-накопичувач. Лише для магнітол Technisat/Preh, не Delphi.
+  docs:
+    - https://github.com/olli991/mib-std2-pq-zr-toolbox/wiki
+  sources:
+    - source: olli991_toolbox
+      url: https://github.com/olli991/mib-std2-pq-zr-toolbox
+  checked: 2026-11-30
+
+- id: jilleb_mib1_toolbox
+  name: jilleb/mib1-toolbox
+  repo: https://github.com/jilleb/mib1-toolbox
+  license: MIT
+  families: [mib1_high]
+  install_medium:
+    media: [sd]
+    filesystem: fat32
+  sources:
+    - source: jilleb_mib1_toolbox
+      url: https://github.com/jilleb/mib1-toolbox
+  checked: 2026-11-30
+
+- id: jilleb_mib3_toolbox
+  name: jilleb/mib3-toolbox
+  repo: https://github.com/jilleb/mib3-toolbox
+  license: MIT
+  families: [mib3_entry, mib3_standard, mib3_high, mib3_premium, mib3_basic]
+  sources:
+    - source: jilleb_mib3_toolbox
+      url: https://github.com/jilleb/mib3-toolbox
+  checked: 2026-11-30
+  todo: Research scripts, not an installable toolbox, so no install medium. SOURCES.md says "MIB3" without naming units; all MIB3 families are listed until the owner narrows it.
+
+- id: mmi3g_toolkit
+  name: dspl1236/MMI3G-Toolkit
+  repo: https://github.com/dspl1236/MMI3G-Toolkit
+  license: MIT
+  families: [audi_mmi3g_high, audi_mmi3g_plus]
+  install_medium:
+    media: [sd]
+    filesystem: fat32
+    note:
+      en: SDHC card up to 32 GB, FAT32.
+      uk: SDHC-карта до 32 ГБ, FAT32.
+  sources:
+    - source: mmi3g_toolkit
+      url: https://github.com/dspl1236/MMI3G-Toolkit
+  checked: 2026-11-30
+  todo: Also covers VW RNS-850, which has no family in the catalog.
+
+- id: mh2p_sd_modkit
+  name: LawPaul/MH2p_SD_ModKit
+  repo: https://github.com/LawPaul/MH2p_SD_ModKit
+  license: CC-BY-NC-SA-4.0
+  families: [mib2_high_plus]
+  install_medium:
+    media: [sd, usb]
+    filesystem: fat32
+    note:
+      en: SD card or USB drive, FAT32; under 32 GB recommended.
+      uk: SD-карта або USB-накопичувач, FAT32; рекомендовано до 32 ГБ.
+  sources:
+    - source: mh2p_sd_modkit
+      url: https://github.com/LawPaul/MH2p_SD_ModKit
+  checked: 2026-11-30
+
+- id: q3team_mh2p_gem
+  name: t0chk/Q3Team-MH2p-GEM
+  repo: https://github.com/t0chk/Q3Team-MH2p-GEM
+  license: CC-BY-NC-SA-4.0
+  families: [mib2_high_plus]
+  install_medium:
+    media: [sd]
+    filesystem: fat32
+  sources:
+    - source: q3team_mh2p_gem
+      url: https://github.com/t0chk/Q3Team-MH2p-GEM
+  checked: 2026-11-30
+
+- id: superkolos_audi_toolbox
+  name: superkolos/Audi-MIB2-Toolbox
+  repo: https://github.com/superkolos/Audi-MIB2-Toolbox
+  license: CC0-1.0
+  families: [mib2_high]
+  install_medium:
+    media: [sd]
+    filesystem: fat32
+  sources:
+    - source: superkolos_audi_toolbox
+      url: https://github.com/superkolos/Audi-MIB2-Toolbox
+  checked: 2026-11-30
+  todo: Audi MHI2 units only.

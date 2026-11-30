@@ -1,0 +1,173 @@
+<script lang="ts">
+  import Badge from '#lib/components/Badge.svelte';
+  import Button from '#lib/components/Button.svelte';
+  import CodeText from '#lib/components/CodeText.svelte';
+  import { catalog } from '#lib/catalog.svelte.ts';
+  import { mibHelperUrl, mibVaultUrl, openExternal } from '#lib/external.ts';
+  import { i18n } from '#lib/i18n.svelte.ts';
+  import { commands, inTauri, type FirmwareStatus } from '#lib/ipc/index.ts';
+  import { m } from '#lib/paraglide/messages.js';
+  import ExternalLink from '@lucide/svelte/icons/external-link';
+  import ListChecks from '@lucide/svelte/icons/list-checks';
+  import Pencil from '@lucide/svelte/icons/pencil';
+  import Trash from '@lucide/svelte/icons/trash-2';
+  import type { Car } from './garage.svelte.ts';
+  import { brandLabel, familyName } from './labels.ts';
+
+  interface Props {
+    car: Car;
+    onedit: () => void;
+    ondelete: () => void;
+  }
+
+  let { car, onedit, ondelete }: Props = $props();
+
+  let familyId = $state<string | null>(null);
+  let status = $state<FirmwareStatus>({ kind: 'no_data' });
+
+  $effect(() => {
+    const train = car.train;
+    if (!inTauri) return;
+    let current = true;
+    void Promise.all([commands.decodeTrain(train), commands.trainFirmwareStatus(train)]).then(
+      ([decoded, firmware]) => {
+        if (!current) return;
+        familyId = decoded.status === 'ok' ? decoded.data.family : null;
+        status = firmware;
+      }
+    );
+    return () => {
+      current = false;
+    };
+  });
+
+  const subtitle = $derived(
+    [car.brand ? brandLabel(car.brand) : null, car.model, car.year?.toString()]
+      .filter((part) => part !== null && part !== undefined && part !== '')
+      .join(' ')
+  );
+
+  const statusText = $derived(
+    status.kind === 'up_to_date'
+      ? m['garage.status_up_to_date']()
+      : status.kind === 'newer_known'
+        ? m['garage.status_newer_known']({ build: status.build })
+        : m['garage.status_no_data']()
+  );
+</script>
+
+<article aria-labelledby={`car-${car.id}`}>
+  <header>
+    <div>
+      <h2 id={`car-${car.id}`}>{car.name}</h2>
+      {#if subtitle}
+        <p class="muted">{subtitle}</p>
+      {/if}
+    </div>
+    {#if familyId}
+      <Badge tone="accent">{familyName(catalog.family(familyId), familyId, i18n.current)}</Badge>
+    {/if}
+  </header>
+
+  <CodeText value={car.train} />
+
+  <p class={['status', status.kind]}>{statusText}</p>
+
+  <div class="actions">
+    <Button variant="primary" size="sm" icon={ListChecks} disabled>
+      {m['garage.prepare']()}
+    </Button>
+    <Button size="sm" icon={Pencil} onclick={onedit}>{m['garage.edit']()}</Button>
+    <Button size="sm" variant="ghost" icon={Trash} onclick={ondelete}>
+      {m['garage.delete']()}
+    </Button>
+    <span class="spacer"></span>
+    <Button
+      size="sm"
+      variant="ghost"
+      icon={ExternalLink}
+      onclick={() => void openExternal(mibHelperUrl(car.train))}
+    >
+      {m['garage.lookup_mib_helper']()}
+    </Button>
+    <Button
+      size="sm"
+      variant="ghost"
+      icon={ExternalLink}
+      onclick={() => void openExternal(mibVaultUrl(car.train))}
+    >
+      {m['garage.lookup_mib_vault']()}
+    </Button>
+  </div>
+  <p class="muted hint">{m['garage.prepare_later']()}</p>
+</article>
+
+<style>
+  article {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border: thin solid var(--color-border-subtle);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg);
+  }
+
+  header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-md);
+    font-weight: var(--weight-semibold);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .muted {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-sm);
+  }
+
+  .hint {
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-xs);
+  }
+
+  .status {
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-sm);
+    font-weight: var(--weight-medium);
+  }
+
+  .up_to_date {
+    color: var(--color-success-text);
+  }
+
+  .newer_known {
+    color: var(--color-warning-text);
+  }
+
+  .no_data {
+    color: var(--color-text-muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .spacer {
+    flex: 1;
+  }
+</style>

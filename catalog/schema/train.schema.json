@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dronchik123124/VAG-FIX-/main/catalog/schema/train.schema.json",
+  "title": "Train",
+  "description": "A train (without build) and the builds known for it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "pattern",
+    "family",
+    "sources",
+    "checked"
+  ],
+  "properties": {
+    "pattern": {
+      "$ref": "common.schema.json#/$defs/train_pattern"
+    },
+    "family": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "region": {
+      "type": "string",
+      "minLength": 1
+    },
+    "brand": {
+      "type": "string",
+      "minLength": 1
+    },
+    "builds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[EKPRS][0-9]{1,6}[TD]?$"
+      },
+      "uniqueItems": true
+    },
+    "sources": {
+      "$ref": "common.schema.json#/$defs/citations"
+    },
+    "checked": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "todo": {
+      "$ref": "common.schema.json#/$defs/todo"
+    }
+  },
+  "examples": [
+    {
+      "pattern": "MHI2_ER_XXX00",
+      "family": "mib2_high",
+      "region": "ER",
+      "brand": "XXX00",
+      "builds": [
+        "P0000"
+      ],
+      "sources": [
+        {
+          "url": "https://example.org/page"
+        }
+      ],
+      "checked": "2026-01-01",
+      "todo": "Example only."
+    }
+  ]
+}

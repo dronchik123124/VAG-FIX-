@@ -1,0 +1,7 @@
+trains:
+  - pattern: MHI2_ER_XXX00
+    family: mib2_high
+    sources:
+      - source: nowhere
+        url: https://example.org/trains
+    checked: 2026-11-30

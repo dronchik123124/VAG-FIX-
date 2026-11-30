@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dronchik123124/VAG-FIX-/main/catalog/schema/common.schema.json",
+  "title": "Shared definitions",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$",
+      "description": "Lower-case id: letters, digits, single - or _ between them."
+    },
+    "procedure_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+(?:[-_/][a-z0-9]+)*$",
+      "description": "Like id, but / is allowed to group procedures (find-train/volkswagen)."
+    },
+    "date": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "format": "date"
+    },
+    "url": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^https?://[^\\s]+$",
+      "format": "uri"
+    },
+    "text": {
+      "description": "User-facing text in both languages.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "en",
+        "uk"
+      ],
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uk": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "citation": {
+      "description": "A page that states the fact, optionally tied to a source id.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "url": {
+          "$ref": "common.schema.json#/$defs/url"
+        }
+      }
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/citation"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "train_pattern": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_+*?]*[A-Za-z0-9][A-Za-z0-9_+*?]*$",
+      "description": "Train or train pattern; * matches any run of characters, ? one character."
+    },
+    "filesystem": {
+      "type": "string",
+      "enum": [
+        "fat32",
+        "exfat",
+        "ntfs"
+      ]
+    },
+    "package_kind": {
+      "type": "string",
+      "enum": [
+        "firmware",
+        "toolbox",
+        "maps",
+        "poi",
+        "logos",
+        "gracenote"
+      ]
+    },
+    "brand": {
+      "type": "string",
+      "enum": [
+        "volkswagen",
+        "skoda",
+        "seat",
+        "cupra",
+        "audi"
+      ]
+    },
+    "bytes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "applies_to": {
+      "description": "Empty or missing lists mean any.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "families": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "trains": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/train_pattern"
+          },
+          "uniqueItems": true
+        },
+        "brands": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/brand"
+          },
+          "uniqueItems": true
+        },
+        "package_kinds": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/package_kind"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "todo": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What is still missing and why, for the owner."
+    }
+  }
+}

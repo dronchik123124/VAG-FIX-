@@ -1,0 +1,22 @@
+id: example_maps
+kind: maps
+name:
+  en: Example maps
+  uk: Приклад карт
+version: "1"
+files:
+  - name: example.7z
+sources:
+  - source: example
+    url: https://example.org/example.7z
+compatible:
+  trains: ["MHI2_ER_*"]
+medium:
+  role: maps
+  filesystem: fat32
+  mode: format
+procedure: find-train/generic
+warnings: [example_issue]
+citations:
+  - url: https://example.org/maps
+checked: 2026-11-30

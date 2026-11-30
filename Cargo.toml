@@ -1,0 +1,30 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/core",
+    "crates/catalog",
+    "crates/fetch",
+    "crates/verify",
+    "crates/media",
+    "crates/elevate",
+    "crates/content",
+    "crates/guide",
+    "crates/ai",
+    "xtask",
+    "app/src-tauri",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/dronchik123124/VAG-FIX-"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"

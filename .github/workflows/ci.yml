@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  check:
+    name: Check (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # Without arguments rustup installs the toolchain and components pinned in rust-toolchain.toml.
+      - name: Install Rust toolchain
+        run: rustup toolchain install
+
+      - uses: Swatinem/rust-cache@v2
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: app/ui/pnpm-lock.yaml
+
+      - name: Install UI dependencies
+        run: pnpm -C app/ui install --frozen-lockfile
+
+      # Also runs Stylelint and `cargo xtask lint-ui`.
+      - name: UI lint
+        run: pnpm -C app/ui lint
+
+      - name: UI type check
+        run: pnpm -C app/ui check
+
+      - name: UI tests
+        run: pnpm -C app/ui test
+
+      # The Tauri crate embeds the built UI at compile time, so it must exist before clippy and tests.
+      - name: Build UI
+        run: pnpm -C app/ui build
+
+      - name: cargo fmt
+        run: cargo fmt --all --check
+
+      - name: cargo clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: cargo test
+        run: cargo test --workspace
+
+      - name: IPC bindings are up to date
+        if: runner.os == 'macOS'
+        run: git diff --exit-code -- app/ui/src/lib/ipc/bindings.ts
+
+      - name: Catalog check
+        run: cargo xtask catalog check
+
+      - name: Tauri debug build
+        run: pnpm -C app/ui tauri build --debug --no-bundle
+
+  deny:
+    name: cargo deny
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deny
+      - run: cargo deny check

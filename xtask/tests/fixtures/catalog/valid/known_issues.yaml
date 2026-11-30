@@ -1,0 +1,14 @@
+- id: example_issue
+  symptom:
+    en: Something happens.
+    uk: Щось відбувається.
+  cause:
+    en: A reason.
+    uk: Причина.
+  fix:
+    en: Do this.
+    uk: Зробіть це.
+  severity: info
+  sources:
+    - url: https://example.org/issue
+  checked: 2026-11-30

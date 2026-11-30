@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dronchik123124/VAG-FIX-/main/catalog/schema/known_issue.schema.json",
+  "title": "Known issue",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "symptom",
+    "cause",
+    "fix",
+    "severity",
+    "sources",
+    "checked"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "applies_to": {
+      "$ref": "common.schema.json#/$defs/applies_to"
+    },
+    "symptom": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "cause": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "fix": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "info",
+        "warning",
+        "danger"
+      ]
+    },
+    "sources": {
+      "$ref": "common.schema.json#/$defs/citations"
+    },
+    "checked": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "verified": {
+      "type": "boolean",
+      "default": false,
+      "description": "Set only by the owner."
+    }
+  },
+  "examples": [
+    {
+      "id": "example_issue",
+      "applies_to": {
+        "package_kinds": [
+          "maps"
+        ]
+      },
+      "symptom": {
+        "en": "Example.",
+        "uk": "Приклад."
+      },
+      "cause": {
+        "en": "Example.",
+        "uk": "Приклад."
+      },
+      "fix": {
+        "en": "Example.",
+        "uk": "Приклад."
+      },
+      "severity": "warning",
+      "sources": [
+        {
+          "url": "https://example.org/page"
+        }
+      ],
+      "checked": "2026-01-01"
+    }
+  ]
+}

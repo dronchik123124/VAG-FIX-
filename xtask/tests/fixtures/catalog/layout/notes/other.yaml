@@ -1,0 +1,9 @@
+id: example_note
+applies_to:
+  families: [mib2_high]
+points:
+  - text:
+      en: A fact.
+      uk: Факт.
+    source: https://example.org/note
+checked: 2026-11-30

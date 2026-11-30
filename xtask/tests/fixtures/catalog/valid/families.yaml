@@ -1,0 +1,11 @@
+- id: mib2_high
+  name:
+    en: MIB2 High
+    uk: MIB2 High
+  prefixes: [MHI2, MHI2Q]
+  suppliers: [harman_aisin]
+  supported: false
+  sources:
+    - source: example
+      url: https://example.org/families
+  checked: 2026-11-30

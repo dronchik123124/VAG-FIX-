@@ -1,0 +1,186 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "app_name": "VAG FIX",
+  "common": {
+    "close": "Close",
+    "copy": "Copy",
+    "copied": "Copied",
+    "step_done": "Done",
+    "cancel": "Cancel"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "garage": "Garage",
+    "prepare": "Prepare",
+    "library": "Library",
+    "drives": "Drives",
+    "guides": "Guides",
+    "assistant": "Assistant",
+    "settings": "Settings"
+  },
+  "garage": {
+    "subtitle": "Your cars and their head units.",
+    "empty_title": "No cars yet",
+    "empty_body": "Add a car to keep its head unit details in one place.",
+    "add": "Add car",
+    "add_title": "Add car",
+    "edit_title": "Edit car",
+    "form_subtitle": "Enter what the head unit shows. Only the name and the train are required.",
+    "unit_title": "Head unit",
+    "name": "Name",
+    "name_hint": "Any name you will recognise.",
+    "name_required": "Enter a name.",
+    "brand": "Brand",
+    "brand_none": "Not set",
+    "model": "Model",
+    "year": "Year",
+    "year_invalid": "Enter a year between {min} and {max}.",
+    "train": "Train",
+    "train_hint": "The software train from the unit's version information.",
+    "mu_version": "MU version",
+    "mu_version_hint": "Optional, for example MU1329.",
+    "hardware_part_number": "Hardware part number",
+    "hardware_part_number_hint": "Optional, from the label on the unit.",
+    "notes": "Notes",
+    "save": "Save car",
+    "decoded_label": "Decoded train",
+    "decoded_family": "Family",
+    "decoded_supplier": "Supplier",
+    "decoded_region": "Region",
+    "decoded_brand": "Brand variant",
+    "decoded_platform": "Platform",
+    "decoded_build": "Build",
+    "decoded_raw": "Not decoded",
+    "unsupported_title": "Recognised, not supported yet",
+    "unsupported_body": "VAG FIX recognises {family} units but cannot prepare drives for them yet.",
+    "where_title": "Where do I find this?",
+    "where_generic": "The train is shown on the head unit's software version screen. How to open it depends on the brand and the unit. Step-by-step guides will appear in Guides.",
+    "where_open_guides": "Open Guides",
+    "where_sources": "Sources:",
+    "where_source": "Source {number}",
+    "status_up_to_date": "Up to date",
+    "status_newer_known": "Newer firmware known: {build}",
+    "status_no_data": "No data for this train yet",
+    "prepare": "Prepare",
+    "prepare_later": "Preparing drives arrives in a later version.",
+    "edit": "Edit",
+    "delete": "Delete",
+    "lookup_mib_helper": "Look up on mib-helper.com",
+    "lookup_mib_vault": "Look up on MIB Vault",
+    "delete_title": "Delete {name}?",
+    "delete_body": "The car and its details are removed from the garage. This cannot be undone.",
+    "delete_confirm": "Delete car"
+  },
+  "prepare": {
+    "subtitle": "Prepare a drive for an update, step by step.",
+    "empty_title": "Nothing to prepare yet",
+    "empty_body": "Add a car to the garage first, then prepare a drive for it here."
+  },
+  "library": {
+    "subtitle": "Downloaded firmware, toolboxes and data.",
+    "empty_title": "The library is empty",
+    "empty_body": "Firmware, toolboxes and maps you download will appear here."
+  },
+  "drives": {
+    "subtitle": "USB drives and SD cards connected to this computer.",
+    "empty_title": "No drives found",
+    "empty_body": "Insert a USB drive or SD card to see it here."
+  },
+  "guides": {
+    "subtitle": "Instructions for your firmware.",
+    "empty_title": "No guides yet",
+    "empty_body": "Step-by-step instructions for your firmware will appear here."
+  },
+  "assistant": {
+    "subtitle": "Explanations of firmware notes and forum threads.",
+    "empty_title": "The assistant is not available yet",
+    "empty_body": "It will explain release notes and instructions, with links to every source."
+  },
+  "settings": {
+    "subtitle": "Appearance and language.",
+    "appearance": "Appearance",
+    "theme": "Theme",
+    "theme_system": "System",
+    "theme_light": "Light",
+    "theme_dark": "Dark",
+    "language": "Language",
+    "language_en": "English",
+    "language_uk": "Українська"
+  },
+  "error": {
+    "unknown": "Something went wrong. Try again.",
+    "settings_unavailable": "Settings could not be opened. Restart the app and try again.",
+    "settings_save_failed": "Settings could not be saved. Check that the disk has free space and try again.",
+    "train_empty": "Enter the train.",
+    "train_empty_part": "Part {position} of the train is empty. Check for a doubled or trailing underscore.",
+    "train_missing_region": "The train is incomplete: the region is missing.",
+    "train_missing_brand": "The train is incomplete: the brand variant is missing.",
+    "train_missing_platform": "The train is incomplete: the platform is missing.",
+    "train_missing_build": "The train is incomplete: the build is missing.",
+    "train_missing_prefix": "The train is incomplete: the prefix is missing.",
+    "train_missing_whole": "The train is incomplete.",
+    "train_too_many_parts": "The train has more parts than expected. Check it against the unit's screen.",
+    "train_unknown_prefix": "\"{value}\" is not a known train prefix. Check the first part of the train.",
+    "train_invalid_region": "\"{value}\" is not a valid region.",
+    "train_invalid_brand": "\"{value}\" is not a valid brand variant.",
+    "train_invalid_platform": "\"{value}\" is not a valid platform. It should be PQ or ZR.",
+    "train_invalid_build": "\"{value}\" is not a valid build. A build is a letter and digits, for example P3301.",
+    "mu_version_invalid": "Enter the MU version as MU followed by four digits, or just the four digits.",
+    "hardware_part_number_invalid": "This does not look like a head unit part number. It has 035 in the middle, for example 3Q0035846A.",
+    "garage_name_required": "Enter a name for the car.",
+    "garage_invalid_train": "The train is not valid. Check it against the unit's screen.",
+    "garage_invalid_year": "Enter a year between {min} and {max}.",
+    "garage_invalid_mu_version": "The MU version is not valid.",
+    "garage_invalid_hardware_part_number": "The hardware part number is not valid.",
+    "garage_not_found": "This car is no longer in the garage.",
+    "garage_read_failed": "The garage could not be read. Restart the app and try again.",
+    "garage_save_failed": "The car could not be saved. Check that the disk has free space and try again.",
+    "garage_newer_version": "The garage was saved by a newer version of VAG FIX. Update the app to open it."
+  },
+  "example_drive_count": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{count} drive",
+        "countPlural=other": "{count} drives"
+      }
+    }
+  ],
+  "catalog": {
+    "development": "Development catalog",
+    "development_hint": "Unsigned catalog built from the repository data. Release builds use the signed catalog."
+  },
+  "brand": {
+    "volkswagen": "Volkswagen",
+    "skoda": "Škoda",
+    "seat": "SEAT",
+    "cupra": "CUPRA",
+    "audi": "Audi"
+  },
+  "supplier": {
+    "panasonic": "Panasonic",
+    "harman": "Harman",
+    "harman_aisin": "Harman, Aisin",
+    "lg": "LG",
+    "technisat_preh": "Technisat/Preh",
+    "delphi": "Delphi",
+    "aptiv": "Aptiv",
+    "alpine": "Alpine",
+    "preh_joynext": "Preh/Joynext",
+    "unknown": "Not shown in the train"
+  },
+  "region": {
+    "eu": "Europe",
+    "er": "Europe and rest of the world",
+    "us": "United States",
+    "nar": "North America",
+    "cn": "China",
+    "jp": "Japan",
+    "kr": "South Korea",
+    "tw": "Taiwan",
+    "roa": "Rest of Asia",
+    "row": "Rest of the world",
+    "as": "Asia"
+  }
+}

@@ -1,0 +1,633 @@
+//! Catalog entities. Field names and shapes match `catalog/schema/*.schema.json`;
+//! a test loads every schema example into these types and back.
+
+use std::fmt;
+
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
+
+macro_rules! entity {
+    ($item:item) => {
+        #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+        #[cfg_attr(feature = "specta", derive(specta::Type))]
+        #[serde(deny_unknown_fields)]
+        $item
+    };
+}
+
+macro_rules! keyword {
+    ($item:item) => {
+        #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+        #[cfg_attr(feature = "specta", derive(specta::Type))]
+        #[serde(rename_all = "snake_case")]
+        $item
+    };
+}
+
+fn is_false(value: &bool) -> bool {
+    !*value
+}
+
+/// Calendar date written as `YYYY-MM-DD`.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
+#[cfg_attr(feature = "specta", specta(transparent))]
+pub struct CatalogDate(String);
+
+// Named CatalogDate for TypeScript, where Date would shadow the global.
+pub type Date = CatalogDate;
+
+impl CatalogDate {
+    pub fn parse(s: &str) -> Option<Self> {
+        let bytes = s.as_bytes();
+        let shaped = bytes.len() == 10
+            && bytes[4] == b'-'
+            && bytes[7] == b'-'
+            && bytes
+                .iter()
+                .enumerate()
+                .all(|(i, b)| i == 4 || i == 7 || b.is_ascii_digit());
+        if !shaped {
+            return None;
+        }
+        let year: u32 = s[..4].parse().ok()?;
+        let month: u32 = s[5..7].parse().ok()?;
+        let day: u32 = s[8..].parse().ok()?;
+        let leap =
+            (year.is_multiple_of(4) && !year.is_multiple_of(100)) || year.is_multiple_of(400);
+        let days = match month {
+            1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+            4 | 6 | 9 | 11 => 30,
+            2 if leap => 29,
+            2 => 28,
+            _ => return None,
+        };
+        (1..=days).contains(&day).then(|| Self(s.to_owned()))
+    }
+
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+
+impl fmt::Display for CatalogDate {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(&self.0)
+    }
+}
+
+impl Serialize for CatalogDate {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_str(&self.0)
+    }
+}
+
+impl<'de> Deserialize<'de> for CatalogDate {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let s = String::deserialize(deserializer)?;
+        Self::parse(&s).ok_or_else(|| {
+            serde::de::Error::custom(format!("`{s}` is not a valid YYYY-MM-DD date"))
+        })
+    }
+}
+
+entity! {
+    /// User-facing text. Both languages are required.
+    pub struct Text {
+        pub en: String,
+        pub uk: String,
+    }
+}
+
+entity! {
+    /// Where a fact comes from: a page URL, optionally tied to a catalog source.
+    pub struct Citation {
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub source: Option<String>,
+        pub url: String,
+    }
+}
+
+keyword! {
+    pub enum SourceKind {
+        Archive,
+        Official,
+        Toolbox,
+        Community,
+        Dataset,
+    }
+}
+
+keyword! {
+    pub enum SourceAccess {
+        Auto,
+        Browser,
+        LinkOnly,
+    }
+}
+
+keyword! {
+    /// `unchecked` is for link-only sources whose availability nobody has tested.
+    pub enum SourceStatus {
+        Up,
+        Limited,
+        Down,
+        Stale,
+        Unchecked,
+    }
+}
+
+entity! {
+    pub struct Source {
+        pub id: String,
+        pub name: String,
+        pub url: String,
+        pub kind: SourceKind,
+        pub access: SourceAccess,
+        pub status: SourceStatus,
+        pub checked: Date,
+        pub robots_allowed: bool,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub notes: Option<String>,
+    }
+}
+
+keyword! {
+    pub enum Supplier {
+        Panasonic,
+        Harman,
+        HarmanAisin,
+        Lg,
+        TechnisatPreh,
+        Delphi,
+        Aptiv,
+        Alpine,
+        PrehJoynext,
+        Unknown,
+    }
+}
+
+keyword! {
+    pub enum Filesystem {
+        Fat32,
+        Exfat,
+        Ntfs,
+    }
+}
+
+entity! {
+    pub struct MediaRules {
+        pub filesystem: Filesystem,
+        /// Bytes.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        // Byte counts stay far below 2^53, so a TypeScript number is exact.
+        #[cfg_attr(feature = "specta", specta(type = Option<f64>))]
+        pub min_size: Option<u64>,
+    }
+}
+
+entity! {
+    pub struct Family {
+        pub id: String,
+        pub name: Text,
+        pub prefixes: Vec<String>,
+        pub suppliers: Vec<Supplier>,
+        #[serde(default)]
+        pub supported: bool,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub media: Option<MediaRules>,
+        pub sources: Vec<Citation>,
+        pub checked: Date,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub todo: Option<String>,
+    }
+}
+
+entity! {
+    pub struct TrainInfo {
+        /// Train pattern such as `MST2_EU_VW_ZR` or `MHI2_ER_*`.
+        pub pattern: String,
+        pub family: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub region: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub brand: Option<String>,
+        /// Builds known for this train, each listed in `builds`.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        pub builds: Vec<String>,
+        pub sources: Vec<Citation>,
+        pub checked: Date,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub todo: Option<String>,
+    }
+}
+
+entity! {
+    pub struct Build {
+        /// Train without the build, such as `MST2_EU_VW_ZR`. May be a pattern.
+        pub train: String,
+        pub kind: BuildKind,
+        /// Digits as written, with the MIB2 Standard supplier letter if any (`0480T`).
+        pub number: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub mu_version: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub software_part_number: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub released: Option<Date>,
+        pub sources: Vec<Citation>,
+        pub checked: Date,
+        #[serde(default, skip_serializing_if = "is_false")]
+        pub verified: bool,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub todo: Option<String>,
+    }
+}
+
+/// Build letter, written in upper case like in trains.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
+pub enum BuildKind {
+    E,
+    K,
+    P,
+    R,
+    S,
+}
+
+impl BuildKind {
+    pub fn as_char(self) -> char {
+        match self {
+            Self::E => 'E',
+            Self::K => 'K',
+            Self::P => 'P',
+            Self::R => 'R',
+            Self::S => 'S',
+        }
+    }
+}
+
+impl Build {
+    /// The build as written in a train: `P0480T`.
+    pub fn code(&self) -> String {
+        format!("{}{}", self.kind.as_char(), self.number)
+    }
+}
+
+keyword! {
+    pub enum PackageKind {
+        Firmware,
+        Toolbox,
+        Maps,
+        Poi,
+        Logos,
+        Gracenote,
+    }
+}
+
+entity! {
+    pub struct PackageFile {
+        pub name: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        #[cfg_attr(feature = "specta", specta(type = Option<f64>))]
+        pub size: Option<u64>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub sha256: Option<String>,
+    }
+}
+
+entity! {
+    /// One download location. Order in the list is the order to try.
+    pub struct PackageSource {
+        pub source: String,
+        pub url: String,
+    }
+}
+
+entity! {
+    pub struct MuRange {
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub min: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub max: Option<String>,
+    }
+}
+
+entity! {
+    pub struct Compatibility {
+        pub trains: Vec<String>,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        pub mu: Vec<MuRange>,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        pub hardware: Vec<String>,
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+pub enum Requirement {
+    Package(String),
+    MinBuild(String),
+}
+
+keyword! {
+    pub enum MediumRole {
+        Toolbox,
+        Firmware,
+        Maps,
+        Extras,
+    }
+}
+
+keyword! {
+    pub enum MediumMode {
+        Format,
+        Clean,
+    }
+}
+
+entity! {
+    pub struct Medium {
+        pub role: MediumRole,
+        pub filesystem: Filesystem,
+        /// Bytes.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        #[cfg_attr(feature = "specta", specta(type = Option<f64>))]
+        pub min_size: Option<u64>,
+        /// Bytes.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub cluster_size: Option<u32>,
+        pub mode: MediumMode,
+    }
+}
+
+entity! {
+    pub struct Package {
+        pub id: String,
+        pub kind: PackageKind,
+        pub name: Text,
+        pub version: String,
+        pub files: Vec<PackageFile>,
+        pub sources: Vec<PackageSource>,
+        pub compatible: Compatibility,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        pub requires: Vec<Requirement>,
+        pub medium: Medium,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub procedure: Option<String>,
+        #[serde(default, skip_serializing_if = "is_false")]
+        pub expert_only: bool,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        pub warnings: Vec<String>,
+        #[serde(default, skip_serializing_if = "is_false")]
+        pub verified: bool,
+        /// Pages that state the version, sizes and checksums.
+        pub citations: Vec<Citation>,
+        pub checked: Date,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub todo: Option<String>,
+    }
+}
+
+entity! {
+    pub struct PinnedVersion {
+        pub trains: Vec<String>,
+        pub version: String,
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+pub enum ToolboxAsset {
+    /// Glob for the release asset name, such as `*.zip`.
+    ReleaseAsset(String),
+    SourceArchive,
+}
+
+keyword! {
+    pub enum MediaType {
+        Sd,
+        Usb,
+    }
+}
+
+entity! {
+    pub struct InstallMedium {
+        pub media: Vec<MediaType>,
+        pub filesystem: Filesystem,
+        /// Bytes.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        #[cfg_attr(feature = "specta", specta(type = Option<f64>))]
+        pub min_size: Option<u64>,
+        /// Bytes.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        #[cfg_attr(feature = "specta", specta(type = Option<f64>))]
+        pub max_size: Option<u64>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub note: Option<Text>,
+    }
+}
+
+entity! {
+    pub struct Toolbox {
+        pub id: String,
+        pub name: String,
+        pub repo: String,
+        /// SPDX expression, or a short description when the license is not SPDX.
+        pub license: String,
+        pub families: Vec<String>,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        pub pinned: Vec<PinnedVersion>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub asset: Option<ToolboxAsset>,
+        /// Missing for research projects that are not installed from a card.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub install_medium: Option<InstallMedium>,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        pub backup_markers: Vec<String>,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        pub docs: Vec<String>,
+        pub sources: Vec<Citation>,
+        pub checked: Date,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub todo: Option<String>,
+    }
+}
+
+keyword! {
+    pub enum Brand {
+        Volkswagen,
+        Skoda,
+        Seat,
+        Cupra,
+        Audi,
+    }
+}
+
+entity! {
+    /// Empty lists mean "any".
+    #[derive(Default)]
+    pub struct AppliesTo {
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        pub families: Vec<String>,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        pub trains: Vec<String>,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        pub brands: Vec<Brand>,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        pub package_kinds: Vec<PackageKind>,
+    }
+}
+
+keyword! {
+    pub enum StepType {
+        Prepare,
+        CarAction,
+        MenuPath,
+        Wait,
+        Check,
+        Warning,
+        Decision,
+    }
+}
+
+entity! {
+    /// Empty lists mean "any"; all given conditions must hold.
+    #[derive(Default)]
+    pub struct StepCondition {
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        pub packages: Vec<String>,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        pub families: Vec<String>,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        pub trains: Vec<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub expert: Option<bool>,
+    }
+}
+
+entity! {
+    pub struct Step {
+        pub id: String,
+        #[serde(rename = "type")]
+        pub kind: StepType,
+        pub text: Text,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub detail: Option<Text>,
+        /// Menu item names exactly as the unit shows them.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        pub menu: Vec<String>,
+        /// Minutes.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub duration: Option<u32>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub image: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub when: Option<StepCondition>,
+        pub sources: Vec<String>,
+    }
+}
+
+entity! {
+    pub struct Procedure {
+        pub id: String,
+        pub title: Text,
+        #[serde(default)]
+        pub applies_to: AppliesTo,
+        pub steps: Vec<Step>,
+        pub sources: Vec<Citation>,
+        pub checked: Date,
+        #[serde(default, skip_serializing_if = "is_false")]
+        pub verified: bool,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub todo: Option<String>,
+    }
+}
+
+entity! {
+    pub struct NotePoint {
+        pub text: Text,
+        pub source: String,
+    }
+}
+
+entity! {
+    pub struct Note {
+        pub id: String,
+        #[serde(default)]
+        pub applies_to: AppliesTo,
+        pub points: Vec<NotePoint>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub reviewed_by: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pub reviewed_on: Option<Date>,
+        pub checked: Date,
+    }
+}
+
+keyword! {
+    pub enum Severity {
+        Info,
+        Warning,
+        Danger,
+    }
+}
+
+entity! {
+    pub struct KnownIssue {
+        pub id: String,
+        #[serde(default)]
+        pub applies_to: AppliesTo,
+        pub symptom: Text,
+        pub cause: Text,
+        pub fix: Text,
+        pub severity: Severity,
+        pub sources: Vec<Citation>,
+        pub checked: Date,
+        #[serde(default, skip_serializing_if = "is_false")]
+        pub verified: bool,
+    }
+}
+
+/// Entity kinds, one JSON Schema file each.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum Entity {
+    Source,
+    Family,
+    Train,
+    Build,
+    Package,
+    Toolbox,
+    Procedure,
+    Note,
+    KnownIssue,
+}
+
+impl Entity {
+    pub const ALL: [Entity; 9] = [
+        Self::Source,
+        Self::Family,
+        Self::Train,
+        Self::Build,
+        Self::Package,
+        Self::Toolbox,
+        Self::Procedure,
+        Self::Note,
+        Self::KnownIssue,
+    ];
+
+    pub fn file_name(self) -> &'static str {
+        match self {
+            Self::Source => "source.schema.json",
+            Self::Family => "family.schema.json",
+            Self::Train => "train.schema.json",
+            Self::Build => "build.schema.json",
+            Self::Package => "package.schema.json",
+            Self::Toolbox => "toolbox.schema.json",
+            Self::Procedure => "procedure.schema.json",
+            Self::Note => "note.schema.json",
+            Self::KnownIssue => "known_issue.schema.json",
+        }
+    }
+}

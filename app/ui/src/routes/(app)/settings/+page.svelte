@@ -1,0 +1,103 @@
+<script lang="ts">
+  import Page from '#lib/components/Page.svelte';
+  import SegmentedControl from '#lib/components/SegmentedControl.svelte';
+  import Select from '#lib/components/Select.svelte';
+  import { errorMessage, i18n } from '#lib/i18n.svelte.ts';
+  import { IpcError, type Locale, type Theme } from '#lib/ipc/index.ts';
+  import { m } from '#lib/paraglide/messages.js';
+  import { theme } from '#lib/theme.svelte.ts';
+
+  let error = $state<string>();
+
+  async function save(action: () => Promise<void>) {
+    error = undefined;
+    try {
+      await action();
+    } catch (e) {
+      error = e instanceof IpcError ? errorMessage(e.code, e.params) : m['error.unknown']();
+    }
+  }
+
+  const themes: { value: Theme; label: string }[] = [
+    { value: 'system', label: m['settings.theme_system']() },
+    { value: 'light', label: m['settings.theme_light']() },
+    { value: 'dark', label: m['settings.theme_dark']() }
+  ];
+
+  const languages: { value: Locale; label: string }[] = [
+    { value: 'en', label: m['settings.language_en']() },
+    { value: 'uk', label: m['settings.language_uk']() }
+  ];
+</script>
+
+<Page title={m['nav.settings']()} subtitle={m['settings.subtitle']()}>
+  {#if error}
+    <p class="error" role="alert">{error}</p>
+  {/if}
+
+  <section aria-labelledby="appearance">
+    <h2 id="appearance">{m['settings.appearance']()}</h2>
+    <div class="row">
+      <span class="label">{m['settings.theme']()}</span>
+      <SegmentedControl
+        options={themes}
+        value={theme.current}
+        label={m['settings.theme']()}
+        onchange={(value: Theme) => save(() => theme.set(value))}
+      />
+    </div>
+  </section>
+
+  <section aria-labelledby="language">
+    <h2 id="language">{m['settings.language']()}</h2>
+    <div class="select">
+      <Select
+        options={languages}
+        value={i18n.current}
+        label={m['settings.language']()}
+        onchange={(value: Locale) => save(() => i18n.set(value))}
+      />
+    </div>
+  </section>
+</Page>
+
+<style>
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-bottom: var(--space-6);
+    border-bottom: thin solid var(--color-border-subtle);
+  }
+
+  h2 {
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-md);
+    font-weight: var(--weight-semibold);
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .label {
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-sm);
+    font-weight: var(--weight-medium);
+  }
+
+  .select {
+    max-width: var(--sidebar-width);
+  }
+
+  .error {
+    padding: var(--space-3) var(--space-4);
+    border: thin solid var(--color-danger-border);
+    border-radius: var(--radius-md);
+    background: var(--color-danger-subtle);
+    color: var(--color-danger-text);
+  }
+</style>

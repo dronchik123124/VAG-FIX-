@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dronchik123124/VAG-FIX-/main/catalog/schema/family.schema.json",
+  "title": "Unit family",
+  "description": "Ids match vagfix-core Family ids. sources may be empty only when todo says what is missing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "prefixes",
+    "suppliers",
+    "sources",
+    "checked"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "prefixes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9+]+$"
+      },
+      "uniqueItems": true
+    },
+    "suppliers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "panasonic",
+          "harman",
+          "harman_aisin",
+          "lg",
+          "technisat_preh",
+          "delphi",
+          "aptiv",
+          "alpine",
+          "preh_joynext",
+          "unknown"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "supported": {
+      "type": "boolean",
+      "default": false
+    },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "filesystem"
+      ],
+      "properties": {
+        "filesystem": {
+          "$ref": "common.schema.json#/$defs/filesystem"
+        },
+        "min_size": {
+          "$ref": "common.schema.json#/$defs/bytes"
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/citation"
+      },
+      "uniqueItems": true
+    },
+    "checked": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "todo": {
+      "$ref": "common.schema.json#/$defs/todo"
+    }
+  },
+  "examples": [
+    {
+      "id": "mib2_high",
+      "name": {
+        "en": "Example family",
+        "uk": "Приклад"
+      },
+      "prefixes": [
+        "MHI2"
+      ],
+      "suppliers": [
+        "harman_aisin"
+      ],
+      "supported": false,
+      "media": {
+        "filesystem": "fat32",
+        "min_size": 1000000000
+      },
+      "sources": [
+        {
+          "source": "example_archive",
+          "url": "https://example.org/page"
+        }
+      ],
+      "checked": "2026-01-01"
+    }
+  ]
+}

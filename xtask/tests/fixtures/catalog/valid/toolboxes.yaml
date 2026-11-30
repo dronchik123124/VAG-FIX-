@@ -1,0 +1,11 @@
+- id: example_toolbox
+  name: Example toolbox
+  repo: https://github.com/example/toolbox
+  license: MIT
+  families: [mib2_high]
+  install_medium:
+    media: [sd]
+    filesystem: fat32
+  sources:
+    - url: https://example.org/toolbox
+  checked: 2026-11-30
