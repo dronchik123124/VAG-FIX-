@@ -26,3 +26,6 @@ Thumbs.db
 # Kept local only
 CLAUDE.md
 docs/PLAN.md
+
+# Local Claude Code config
+.claude/
