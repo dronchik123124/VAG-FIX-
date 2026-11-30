@@ -1,0 +1,135 @@
+<div align="center">
+
+# VAG FIX
+
+**Prepare infotainment updates for Volkswagen Group cars in minutes, not evenings.**
+
+Identify the unit, pick what to install, insert the drives. VAG FIX finds the right firmware, toolbox, maps, POI and station logos, verifies them, writes clean drives and walks you through the update step by step.
+
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
+![Status: planning](https://img.shields.io/badge/status-planning-lightgrey)
+![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-informational)
+![Built with Rust and Tauri](https://img.shields.io/badge/built%20with-Rust%20%2B%20Tauri%202-orange)
+
+[Plan](docs/PLAN.md) · [Sources](docs/SOURCES.md) · [Roadmap](#roadmap) · [Contributing](#contributing)
+
+</div>
+
+> [!IMPORTANT]
+> VAG FIX is in the planning stage. There is no release to download yet. The plan and the research behind it are in [docs/](docs/).
+
+> [!WARNING]
+> Modifying an infotainment unit can void your warranty and, if something goes wrong, leave the unit unusable. VAG FIX is built to reduce that risk, not remove it. You act at your own risk. VAG FIX is not affiliated with or endorsed by Volkswagen AG or any of its brands.
+
+## Why
+
+Updating a MIB unit today means reading forum threads for hours. You have to work out which firmware fits your exact unit, find a download host that is still online, pick the toolbox version that matches, prepare SD cards that macOS has not quietly filled with hidden files, and remember which packages to leave unticked so the sound system keeps its settings. The knowledge exists, but it is scattered across sites, languages and years.
+
+VAG FIX gathers that knowledge into one app that does the tedious parts for you and explains the rest.
+
+## What it does
+
+- **Identifies your unit by its software train**, for example `MHI2_ER_VWG11_P3301`, and shows where to find it on your car's screen. Car model and year alone cannot tell you which unit is fitted.
+- **Builds a recipe** of exactly what fits that unit: firmware, the matching toolbox, maps, POI, station logos. Compatibility rules are deterministic and data-driven, never guessed.
+- **Downloads from several sources** with resume, mirror fallback and a browser-assisted mode for hosts that need a login or limit downloads.
+- **Verifies every package** by checksum and by the hashes inside its own `metainfo2.txt`, so a wrongly labelled archive never reaches your car.
+- **Prepares the drives.** MBR and FAT32, including drives over 32 GB, written directly so macOS cannot add hidden files, then read back and checked. It refuses to format a toolbox card that still holds your unit's backup.
+- **Gives step-by-step instructions** for your exact firmware: preparation, coding, the update itself, packages to leave out, known traps and what to do afterwards. Use them on the laptop in the car, as a PDF, or on your phone.
+- **Keeps a garage** of your cars and tells you when new firmware, maps or POI are available.
+- **Ukrainian content:** POI built from open data, Ukrainian station logos, and a full Ukrainian interface.
+- **Optional AI assistant** (Claude Haiku 5.5, your own API key). It reads a photo of the version screen, answers questions about your recipe with sources, and explains error codes. It never decides what gets written to a drive.
+
+## Supported units
+
+Planned for 1.0:
+
+| Family | Typical systems | Firmware | Toolbox | Maps | POI | Logos |
+|---|---|:---:|:---:|:---:|:---:|:---:|
+| MIB2 High / MIB2.5 (Harman MHI2, MHI2Q) | VW Discover Pro, Škoda Columbus, SEAT Navi System Plus, Audi MMI (MIB2) | ● | ● | ● | ● ¹ | ● |
+| MIB2 Standard, Technisat/Preh (MST2) | VW Discover Media, Composition Media, Škoda Amundsen, Bolero, SEAT Navi System | ● | ● | ● | ● | ● |
+| MIB3 | VW, Škoda, SEAT, CUPRA and Audi MIB3 | ● | — | ● | — | ● ² |
+| Audi MMI 3G / 3G+ | Audi 2009–2018, VW Touareg RNS-850 | ● | ● | link | ? | — |
+| Audi MIB2+ (MH2p) | Audi A6, A7, A8, Q8, e-tron, Q3, Q7 (2019+) | ● | ● | ● | — | ● |
+
+¹ MHI2 only; MIB2.5 units do not support personal POI. ² Official logo database only; the MIB3 database cannot be modified.
+
+Other families (MIB1, MST2 Delphi, MHS2, MS2p) are recognised and clearly marked as not supported yet.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Identify unit] --> B[Recipe]
+    Cat[(Signed catalog)] --> B
+    B --> C[Download and verify]
+    C --> D[Prepare drives]
+    D --> E[Steps in the car]
+    AI[AI assistant, optional] -. reads photo .-> A
+    AI -. explains, with sources .-> E
+```
+
+The catalog is a signed data bundle maintained in this repository and updated separately from the app. It holds trains, packages, checksums, sources, compatibility rules and instructions, so new firmware or a fixed procedure reaches you without an app update.
+
+## What VAG FIX does not do
+
+- Host or mirror firmware, maps, toolboxes or logo packs. It links to them and downloads them on your request.
+- Patch units itself. It delivers the community toolboxes from their upstream projects together with their documentation.
+- Remove component protection.
+- Collect telemetry.
+
+## Tech stack
+
+| Layer | Choice |
+|---|---|
+| Core | Rust: train parser, compatibility engine, downloads, verification, drive handling |
+| App shell | Tauri 2 |
+| Interface | Svelte 5 + TypeScript, Lucide icons, light, dark and system themes |
+| Languages | English (default), Ukrainian |
+| AI | Anthropic Messages API, Claude Haiku 5.5 by default, key kept in the OS keychain |
+| Platforms | Windows, macOS, Linux |
+
+Details and the reasoning are in [docs/PLAN.md](docs/PLAN.md#7-architecture).
+
+## Roadmap
+
+| Milestone | Scope |
+|---|---|
+| M0 | Foundations: workspace, CI, app shell, design tokens, themes, translations |
+| M1 | Unit identification, catalog, garage |
+| M2 | Drive detection and writing, verification, backup guard |
+| M3 | Downloads, mirrors, package verification |
+| M4 | End-to-end flows for MIB2 High / MIB2.5 and MIB2 Standard Technisat |
+| M5 | Ukrainian POI and station logos, Gracenote |
+| M6 | AI assistant and knowledge pipeline |
+| M7 | MIB3, Audi MMI 3G / 3G+, Audi MIB2+ |
+| M8 | Signed installers, auto-update, documentation site: release 1.0 |
+
+Exit criteria for each milestone are in the [plan](docs/PLAN.md#12-roadmap).
+
+## Contributing
+
+Contributions are welcome once the M0 scaffold lands. The most valuable help does not need Rust:
+
+- **Testing on real units.** If you own a MIB3, Audi MMI 3G/3G+ or Audi MIB2+ unit and are willing to test, open an issue.
+- **Catalog data.** Trains, builds, part numbers, package checksums and working procedures, with sources.
+- **Translations and proofreading**, especially Ukrainian.
+- **Station logos for Ukraine** whose use can be documented.
+
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/). Code, comments and documentation are in English.
+
+## Acknowledgements
+
+VAG FIX stands on years of community work, in particular:
+
+- [M.I.B. – More Incredible Bash](https://github.com/Mr-MIBonk/M.I.B._More-Incredible-Bash)
+- [jilleb/mib2-toolbox](https://github.com/jilleb/mib2-toolbox) and the other toolboxes by [jilleb](https://github.com/jilleb)
+- [olli991/mib-std2-pq-zr-toolbox](https://github.com/olli991/mib-std2-pq-zr-toolbox)
+- [MMI3G-Toolkit](https://github.com/dspl1236/MMI3G-Toolkit) and [MH2p SD ModKit](https://github.com/LawPaul/MH2p_SD_ModKit)
+- The MIB wiki and MIB Vault maintainers, the seatcupra.net community, and the authors and commenters on [driver.top](https://driver.top) who documented their updates in Ukrainian
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
+
+## License
+
+VAG FIX is licensed under the [GNU General Public License v3.0](LICENSE).
+
+Volkswagen, Audi, Škoda, SEAT and CUPRA are trademarks of their respective owners and are used here only to describe compatibility. Firmware, maps, toolboxes and station logos are the property of their respective authors and are not distributed with this project.
