@@ -22,3 +22,7 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# Kept local only
+CLAUDE.md
+docs/PLAN.md
