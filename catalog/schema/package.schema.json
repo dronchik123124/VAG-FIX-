@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/dronchik123124/VAGStick/main/catalog/schema/package.schema.json",
+  "$id": "https://raw.githubusercontent.com/dronchik123124/VAG-Flash/main/catalog/schema/package.schema.json",
   "title": "Package",
   "description": "Something that can be downloaded and written to a drive. sources are download locations in the order to try; citations are the pages that state version, sizes and checksums.",
   "type": "object",

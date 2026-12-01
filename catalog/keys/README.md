@@ -8,31 +8,31 @@ The app only accepts catalog updates signed with the key whose public half is `c
 2. Generate the pair outside the repository, with a password:
 
    ```bash
-   mkdir -p ~/.vagstick
-   minisign -G -p catalog/keys/catalog.pub -s ~/.vagstick/catalog.key -c "VAGStick catalog"
+   mkdir -p ~/.vagflash
+   minisign -G -p catalog/keys/catalog.pub -s ~/.vagflash/catalog.key -c "VAG Flash catalog"
    ```
 
    Run this from the repository root so `catalog.pub` lands here. Use `-W` instead of a password only if the key lives in a secret store that is already encrypted.
-3. Back up `~/.vagstick/catalog.key` and its password somewhere safe and offline. Losing it means shipping an app update with a new public key before any further catalog update can be published.
+3. Back up `~/.vagflash/catalog.key` and its password somewhere safe and offline. Losing it means shipping an app update with a new public key before any further catalog update can be published.
 4. Commit `catalog/keys/catalog.pub` only.
 
 ## Sign a catalog
 
 ```bash
 cargo xtask catalog build
-export VAGSTICK_CATALOG_KEY="$(cat ~/.vagstick/catalog.key)"
-export VAGSTICK_CATALOG_KEY_PASSWORD='...'   # omit for a key made with -W
+export VAGFLASH_CATALOG_KEY="$(cat ~/.vagflash/catalog.key)"
+export VAGFLASH_CATALOG_KEY_PASSWORD='...'   # omit for a key made with -W
 cargo xtask catalog sign
-unset VAGSTICK_CATALOG_KEY VAGSTICK_CATALOG_KEY_PASSWORD
+unset VAGFLASH_CATALOG_KEY VAGFLASH_CATALOG_KEY_PASSWORD
 ```
 
-This writes `target/catalog/catalog.json` and `target/catalog/catalog.json.minisig`. `sign` checks the new signature against `catalog.pub` and fails if the secret key does not belong to it. `VAGSTICK_CATALOG_KEY` may hold the whole key file or only its base64 line.
+This writes `target/catalog/catalog.json` and `target/catalog/catalog.json.minisig`. `sign` checks the new signature against `catalog.pub` and fails if the secret key does not belong to it. `VAGFLASH_CATALOG_KEY` may hold the whole key file or only its base64 line.
 
 In CI, store the key file content and the password as repository secrets with the same names and pass them as environment variables to the signing step only.
 
 ## Publish
 
-Upload both files to the GitHub release tagged `catalog` (the app's default update URL is `https://github.com/dronchik123124/VAGStick/releases/download/catalog/`), replacing the previous assets.
+Upload both files to the GitHub release tagged `catalog` (the app's default update URL is `https://github.com/dronchik123124/VAG-Flash/releases/download/catalog/`), replacing the previous assets.
 
 ## Rotate the key
 

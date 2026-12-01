@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/dronchik123124/VAGStick/main/catalog/schema/known_issue.schema.json",
+  "$id": "https://raw.githubusercontent.com/dronchik123124/VAG-Flash/main/catalog/schema/known_issue.schema.json",
   "title": "Known issue",
   "type": "object",
   "additionalProperties": false,

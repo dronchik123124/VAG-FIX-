@@ -1,5 +1,5 @@
 [package]
-name = "vagstick-core"
+name = "vagflash-core"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

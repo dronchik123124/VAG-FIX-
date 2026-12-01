@@ -5273,11 +5273,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "vagstick-ai"
+name = "vagflash-ai"
 version = "0.1.0"
 
 [[package]]
-name = "vagstick-app"
+name = "vagflash-app"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -5298,12 +5298,12 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
  "uuid",
- "vagstick-catalog",
- "vagstick-core",
+ "vagflash-catalog",
+ "vagflash-core",
 ]
 
 [[package]]
-name = "vagstick-catalog"
+name = "vagflash-catalog"
 version = "0.1.0"
 dependencies = [
  "jsonschema",
@@ -5318,15 +5318,15 @@ dependencies = [
  "tempfile",
  "thiserror 2.0.21",
  "tokio",
- "vagstick-core",
+ "vagflash-core",
 ]
 
 [[package]]
-name = "vagstick-content"
+name = "vagflash-content"
 version = "0.1.0"
 
 [[package]]
-name = "vagstick-core"
+name = "vagflash-core"
 version = "0.1.0"
 dependencies = [
  "proptest",
@@ -5336,19 +5336,19 @@ dependencies = [
 ]
 
 [[package]]
-name = "vagstick-elevate"
+name = "vagflash-elevate"
 version = "0.1.0"
 
 [[package]]
-name = "vagstick-fetch"
+name = "vagflash-fetch"
 version = "0.1.0"
 
 [[package]]
-name = "vagstick-guide"
+name = "vagflash-guide"
 version = "0.1.0"
 
 [[package]]
-name = "vagstick-media"
+name = "vagflash-media"
 version = "0.1.0"
 dependencies = [
  "proptest",
@@ -5356,7 +5356,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "vagstick-verify"
+name = "vagflash-verify"
 version = "0.1.0"
 
 [[package]]
@@ -6057,7 +6057,7 @@ dependencies = [
  "regex",
  "serde_json",
  "tempfile",
- "vagstick-catalog",
+ "vagflash-catalog",
 ]
 
 [[package]]

@@ -318,7 +318,7 @@
   status: unchecked
   checked: 2026-11-30
   robots_allowed: false
-  notes: "Paid, private use only, cannot be bundled. Users may buy it and let VAGStick write the file they downloaded."
+  notes: "Paid, private use only, cannot be bundled. Users may buy it and let VAG Flash write the file they downloaded."
 - id: poibase
   name: "POIbase"
   url: "https://www.poibase.com/en/compatible-systems/vw/"

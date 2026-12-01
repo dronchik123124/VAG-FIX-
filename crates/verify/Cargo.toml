@@ -1,5 +1,5 @@
 [package]
-name = "vagstick-verify"
+name = "vagflash-verify"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

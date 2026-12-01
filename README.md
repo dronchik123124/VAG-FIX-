@@ -1,10 +1,10 @@
 <div align="center">
 
-# VAGStick
+# VAG Flash
 
 **Prepare infotainment updates for Volkswagen Group cars in minutes, not evenings.**
 
-Identify the unit, pick what to install, insert the drives. VAGStick finds the right firmware, toolbox, maps, POI and station logos, verifies them, writes clean drives and walks you through the update step by step.
+Identify the unit, pick what to install, insert the drives. VAG Flash finds the right firmware, toolbox, maps, POI and station logos, verifies them, writes clean drives and walks you through the update step by step.
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 ![Status: in development](https://img.shields.io/badge/status-in%20development-yellow)
@@ -16,16 +16,16 @@ Identify the unit, pick what to install, insert the drives. VAGStick finds the r
 </div>
 
 > [!IMPORTANT]
-> VAGStick is in active development. There is no release to download yet. The app shell, unit identification and the garage work; drive preparation is being built now. See the [roadmap](#roadmap) for progress.
+> VAG Flash is in active development. There is no release to download yet. The app shell, unit identification and the garage work; drive preparation is being built now. See the [roadmap](#roadmap) for progress.
 
 > [!WARNING]
-> Modifying an infotainment unit can void your warranty and, if something goes wrong, leave the unit unusable. VAGStick is built to reduce that risk, not remove it. You act at your own risk. VAGStick is not affiliated with or endorsed by Volkswagen AG or any of its brands.
+> Modifying an infotainment unit can void your warranty and, if something goes wrong, leave the unit unusable. VAG Flash is built to reduce that risk, not remove it. You act at your own risk. VAG Flash is not affiliated with or endorsed by Volkswagen AG or any of its brands.
 
 ## Why
 
 Updating a MIB unit today means reading forum threads for hours. You have to work out which firmware fits your exact unit, find a download host that is still online, pick the toolbox version that matches, prepare SD cards that macOS has not quietly filled with hidden files, and remember which packages to leave unticked so the sound system keeps its settings. The knowledge exists, but it is scattered across sites, languages and years.
 
-VAGStick gathers that knowledge into one app that does the tedious parts for you and explains the rest.
+VAG Flash gathers that knowledge into one app that does the tedious parts for you and explains the rest.
 
 ## What it does
 
@@ -70,7 +70,7 @@ flowchart LR
 
 The catalog is a signed data bundle maintained in this repository and updated separately from the app. It holds trains, packages, checksums, sources, compatibility rules and instructions, so new firmware or a fixed procedure reaches you without an app update.
 
-## What VAGStick does not do
+## What VAG Flash does not do
 
 - Host or mirror firmware, maps, toolboxes or logo packs. It links to them and downloads them on your request.
 - Patch units itself. It delivers the community toolboxes from their upstream projects together with their documentation.
@@ -119,7 +119,7 @@ Commits follow [Conventional Commits](https://www.conventionalcommits.org/). Cod
 
 ## Acknowledgements
 
-VAGStick stands on years of community work, in particular:
+VAG Flash stands on years of community work, in particular:
 
 - [M.I.B. – More Incredible Bash](https://github.com/Mr-MIBonk/M.I.B._More-Incredible-Bash)
 - [jilleb/mib2-toolbox](https://github.com/jilleb/mib2-toolbox) and the other toolboxes by [jilleb](https://github.com/jilleb)
@@ -130,6 +130,6 @@ VAGStick stands on years of community work, in particular:
 
 ## License
 
-VAGStick is licensed under the [GNU General Public License v3.0](LICENSE).
+VAG Flash is licensed under the [GNU General Public License v3.0](LICENSE).
 
 Volkswagen, Audi, Škoda, SEAT and CUPRA are trademarks of their respective owners and are used here only to describe compatibility. Firmware, maps, toolboxes and station logos are the property of their respective authors and are not distributed with this project.

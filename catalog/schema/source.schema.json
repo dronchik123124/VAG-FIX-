@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/dronchik123124/VAGStick/main/catalog/schema/source.schema.json",
+  "$id": "https://raw.githubusercontent.com/dronchik123124/VAG-Flash/main/catalog/schema/source.schema.json",
   "title": "Source",
-  "description": "A site or project VAGStick downloads from, links to or learns from.",
+  "description": "A site or project VAG Flash downloads from, links to or learns from.",
   "type": "object",
   "additionalProperties": false,
   "required": [

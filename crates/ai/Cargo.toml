@@ -1,5 +1,5 @@
 [package]
-name = "vagstick-ai"
+name = "vagflash-ai"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

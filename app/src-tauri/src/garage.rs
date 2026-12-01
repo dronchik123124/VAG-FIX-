@@ -11,8 +11,8 @@ use std::sync::Mutex;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use tauri::{AppHandle, Manager, Runtime};
-use vagstick_catalog::types::Brand;
-use vagstick_core::{HardwarePartNumber, MuVersion, Train};
+use vagflash_catalog::types::Brand;
+use vagflash_core::{HardwarePartNumber, MuVersion, Train};
 
 use crate::error::{CommandError, CommandResult};
 
@@ -30,7 +30,7 @@ pub struct Car {
     pub model: Option<String>,
     #[serde(default)]
     pub year: Option<u16>,
-    /// Canonical train as printed by vagstick-core.
+    /// Canonical train as printed by vagflash-core.
     pub train: String,
     #[serde(default)]
     pub mu_version: Option<String>,

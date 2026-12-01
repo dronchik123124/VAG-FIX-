@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/dronchik123124/VAGStick/main/catalog/schema/build.schema.json",
+  "$id": "https://raw.githubusercontent.com/dronchik123124/VAG-Flash/main/catalog/schema/build.schema.json",
   "title": "Build",
   "description": "One firmware build of a train.",
   "type": "object",

@@ -1,10 +1,10 @@
 //! Checks the schema cannot express: references between entities, duplicate
-//! ids, URL shape, train patterns and family ids shared with vagstick-core.
+//! ids, URL shape, train patterns and family ids shared with vagflash-core.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 
-use vagstick_core::{Family as CoreFamily, Prefix, pattern};
+use vagflash_core::{Family as CoreFamily, Prefix, pattern};
 
 use crate::bundle::Content;
 use crate::types::*;
@@ -149,7 +149,7 @@ impl<'a> Checker<'a> {
         for family in &c.families {
             let at = format!("family {}", family.id);
             if !core_ids.contains(family.id.as_str()) {
-                self.report(&at, "is not a family id known to vagstick-core");
+                self.report(&at, "is not a family id known to vagflash-core");
             }
             self.text(&at, "name", &family.name);
             for prefix in &family.prefixes {
@@ -456,7 +456,7 @@ mod tests {
         assert!(
             messages(&c)
                 .iter()
-                .any(|m| m.contains("not a family id known to vagstick-core"))
+                .any(|m| m.contains("not a family id known to vagflash-core"))
         );
     }
 

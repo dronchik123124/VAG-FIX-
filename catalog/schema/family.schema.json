@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/dronchik123124/VAGStick/main/catalog/schema/family.schema.json",
+  "$id": "https://raw.githubusercontent.com/dronchik123124/VAG-Flash/main/catalog/schema/family.schema.json",
   "title": "Unit family",
-  "description": "Ids match vagstick-core Family ids. sources may be empty only when todo says what is missing.",
+  "description": "Ids match vagflash-core Family ids. sources may be empty only when todo says what is missing.",
   "type": "object",
   "additionalProperties": false,
   "required": [

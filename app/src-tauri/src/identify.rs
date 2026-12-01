@@ -1,7 +1,7 @@
 //! Live decoding of what the user types on the identification screen.
 
 use serde::Serialize;
-use vagstick_core::{HardwarePartNumber, MuVersion, ParseError, Train, TrainPart};
+use vagflash_core::{HardwarePartNumber, MuVersion, ParseError, Train, TrainPart};
 
 use crate::error::{CommandError, CommandResult};
 

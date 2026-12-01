@@ -5,15 +5,15 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use anyhow::{Context, Result, bail};
 use clap::Subcommand;
-use vagstick_catalog::compile::{self, Loaded};
-use vagstick_catalog::schema::SchemaSet;
-use vagstick_catalog::types::Date;
-use vagstick_catalog::{Catalog, CatalogVersion, Content, signature};
+use vagflash_catalog::compile::{self, Loaded};
+use vagflash_catalog::schema::SchemaSet;
+use vagflash_catalog::types::Date;
+use vagflash_catalog::{Catalog, CatalogVersion, Content, signature};
 
 use crate::lint_ui;
 
-const KEY_ENV: &str = "VAGSTICK_CATALOG_KEY";
-const PASSWORD_ENV: &str = "VAGSTICK_CATALOG_KEY_PASSWORD";
+const KEY_ENV: &str = "VAGFLASH_CATALOG_KEY";
+const PASSWORD_ENV: &str = "VAGFLASH_CATALOG_KEY_PASSWORD";
 
 #[derive(Subcommand)]
 pub enum Command {
@@ -26,7 +26,7 @@ pub enum Command {
         #[arg(long)]
         version: Option<String>,
     },
-    /// Sign target/catalog/catalog.json with the secret key in VAGSTICK_CATALOG_KEY.
+    /// Sign target/catalog/catalog.json with the secret key in VAGFLASH_CATALOG_KEY.
     Sign,
 }
 
@@ -173,17 +173,17 @@ fn secret_key(key: &str, password: Option<String>) -> Result<minisign::SecretKey
     let key = key.trim();
     // Accept either the whole key file or just its base64 line.
     let key = if key.lines().count() == 1 {
-        format!("untrusted comment: VAGStick catalog key\n{key}\n")
+        format!("untrusted comment: VAG Flash catalog key\n{key}\n")
     } else {
         format!("{key}\n")
     };
     let key_box = minisign::SecretKeyBox::from_string(&key)
-        .context("VAGSTICK_CATALOG_KEY is not a minisign secret key")?;
+        .context("VAGFLASH_CATALOG_KEY is not a minisign secret key")?;
     let key = match password {
         Some(password) => key_box.into_secret_key(Some(password)),
         None => key_box.into_unencrypted_secret_key(),
     };
-    key.context("cannot open the secret key (set VAGSTICK_CATALOG_KEY_PASSWORD if it is encrypted)")
+    key.context("cannot open the secret key (set VAGFLASH_CATALOG_KEY_PASSWORD if it is encrypted)")
 }
 
 pub fn sign(out_dir: &Path, key: &str, password: Option<String>, public: &str) -> Result<PathBuf> {
@@ -196,12 +196,12 @@ pub fn sign(out_dir: &Path, key: &str, password: Option<String>, public: &str) -
     })?;
     let catalog = Catalog::from_json(&bytes)?;
     let sk = secret_key(key, password)?;
-    let comment = format!("vagstick catalog {}", catalog.version);
+    let comment = format!("vagflash catalog {}", catalog.version);
     let signature = minisign::sign(None, &sk, bytes.as_slice(), Some(&comment), Some(&comment))
         .context("signing failed")?
         .to_string();
     signature::verify(public, &bytes, &signature)
-        .context("the signature does not match catalog/keys/catalog.pub; is VAGSTICK_CATALOG_KEY the matching secret key?")?;
+        .context("the signature does not match catalog/keys/catalog.pub; is VAGFLASH_CATALOG_KEY the matching secret key?")?;
     let sig_path = out_dir.join("catalog.json.minisig");
     std::fs::write(&sig_path, signature)
         .with_context(|| format!("writing {}", sig_path.display()))?;
@@ -382,7 +382,7 @@ mod tests {
         );
         let same = choose_version(Some(&prev), &content, date("2026-12-05"));
         assert_eq!(same.to_string(), "2026-11-30.1");
-        content.notes.push(vagstick_catalog::types::Note {
+        content.notes.push(vagflash_catalog::types::Note {
             id: "x".into(),
             applies_to: Default::default(),
             points: vec![],
@@ -418,7 +418,7 @@ mod tests {
         let bytes = std::fs::read(out.path().join("catalog.json")).unwrap();
         let sig_text = std::fs::read_to_string(sig).unwrap();
         signature::verify(&public, &bytes, &sig_text).unwrap();
-        assert!(sig_text.contains("vagstick catalog 2026-11-30.1"));
+        assert!(sig_text.contains("vagflash catalog 2026-11-30.1"));
 
         let base64_only = secret.lines().last().unwrap();
         sign(out.path(), base64_only, None, &public).unwrap();

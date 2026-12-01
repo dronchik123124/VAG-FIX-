@@ -1,8 +1,8 @@
 use std::path::{Path, PathBuf};
 
-use vagstick_catalog::signature;
-use vagstick_catalog::types::Date;
-use vagstick_catalog::{Catalog, CatalogVersion};
+use vagflash_catalog::signature;
+use vagflash_catalog::types::Date;
+use vagflash_catalog::{Catalog, CatalogVersion};
 
 fn main() {
     embed_catalog();
@@ -14,7 +14,7 @@ fn main() {
 /// `catalog/data`; release builds refuse to build without a signed catalog.
 fn embed_catalog() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
-    let built = std::env::var_os("VAGSTICK_CATALOG_DIR")
+    let built = std::env::var_os("VAGFLASH_CATALOG_DIR")
         .map(PathBuf::from)
         .unwrap_or_else(|| root.join("target/catalog"));
     let catalog_path = built.join("catalog.json");
@@ -24,7 +24,7 @@ fn embed_catalog() {
     for path in [&catalog_path, &signature_path, &key_path, &data_dir] {
         println!("cargo:rerun-if-changed={}", path.display());
     }
-    println!("cargo:rerun-if-env-changed=VAGSTICK_CATALOG_DIR");
+    println!("cargo:rerun-if-env-changed=VAGFLASH_CATALOG_DIR");
     let release = std::env::var("PROFILE").is_ok_and(|p| p == "release");
 
     let public_key = std::fs::read_to_string(&key_path).ok();
@@ -79,7 +79,7 @@ fn embed_catalog() {
 
 /// Versioned 1970-01-01.1 so that any published catalog replaces it.
 fn dev_catalog(data_dir: &Path) -> Vec<u8> {
-    let loaded = vagstick_catalog::compile::load(data_dir);
+    let loaded = vagflash_catalog::compile::load(data_dir);
     if !loaded.problems.is_empty() {
         for problem in &loaded.problems {
             println!("cargo:warning=catalog: {problem}");

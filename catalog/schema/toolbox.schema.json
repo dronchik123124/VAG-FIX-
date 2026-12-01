@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/dronchik123124/VAGStick/main/catalog/schema/toolbox.schema.json",
+  "$id": "https://raw.githubusercontent.com/dronchik123124/VAG-Flash/main/catalog/schema/toolbox.schema.json",
   "title": "Toolbox",
   "description": "A community toolbox, downloaded from upstream at the user's request.",
   "type": "object",

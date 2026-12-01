@@ -435,7 +435,7 @@ mod tests {
     fn emoji_fixture_directories() {
         assert_eq!(check_emoji_dir(&fixture("emoji/pass")).unwrap(), vec![]);
 
-        let dir = std::env::temp_dir().join(format!("vagstick-lint-ui-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("vagflash-lint-ui-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(dir.join("en.json"), "{ \"a\": \"Done \u{2705}\" }\n").unwrap();
         let problems = check_emoji_dir(&dir).unwrap();

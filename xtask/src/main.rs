@@ -4,7 +4,7 @@ mod catalog;
 mod lint_ui;
 
 #[derive(Parser)]
-#[command(name = "xtask", about = "Repository maintenance tasks for VAGStick")]
+#[command(name = "xtask", about = "Repository maintenance tasks for VAG Flash")]
 struct Cli {
     #[command(subcommand)]
     command: Command,

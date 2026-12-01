@@ -1,4 +1,4 @@
-# Unit families. Ids match vagstick-core Family ids; prefixes and suppliers follow
+# Unit families. Ids match vagflash-core Family ids; prefixes and suppliers follow
 # the MIB wiki train version page. Nothing is supported until M4 and M7 enable it.
 
 - id: mib1_entry
@@ -79,7 +79,7 @@
     - source: mibwiki_mirror
       url: "https://github.com/LateAlways/mibwiki-mirror/blob/main/docs/General%20information/Train%20version/index.md"
   checked: 2026-11-30
-  todo: "No prefix of its own: the wiki calls the VWG13 brand variant of MHI2 'MIB2.5', and vagstick-core classifies MHI2 trains with VWG13 that way. Other MIB2.5 variants are not stated."
+  todo: "No prefix of its own: the wiki calls the VWG13 brand variant of MHI2 'MIB2.5', and vagflash-core classifies MHI2 trains with VWG13 that way. Other MIB2.5 variants are not stated."
 - id: mib2_standard_plus
   name:
     en: "MIB2 Standard Plus"
@@ -135,7 +135,7 @@
     - source: mibwiki_mirror
       url: "https://github.com/LateAlways/mibwiki-mirror/blob/main/docs/General%20information/Train%20version/index.md"
   checked: 2026-11-30
-  todo: "The wiki lists MOI3 under both LG and Preh/Joynext, so vagstick-core reports an unknown supplier for MOI3."
+  todo: "The wiki lists MOI3 under both LG and Preh/Joynext, so vagflash-core reports an unknown supplier for MOI3."
 - id: mib3_high
   name:
     en: "MIB3 High"

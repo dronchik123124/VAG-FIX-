@@ -1,5 +1,5 @@
 [package]
-name = "vagstick-guide"
+name = "vagflash-guide"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

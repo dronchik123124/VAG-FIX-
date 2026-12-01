@@ -1,8 +1,8 @@
 {
   "$schema": "../ui/node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "VAGStick",
+  "productName": "VAG Flash",
   "version": "0.1.0",
-  "identifier": "io.github.dronchik123124.vagstick",
+  "identifier": "io.github.dronchik123124.vagflash",
   "build": {
     "frontendDist": "../ui/build",
     "devUrl": "http://localhost:1420",
@@ -14,7 +14,7 @@
       {
         "label": "main",
         "create": false,
-        "title": "VAGStick",
+        "title": "VAG Flash",
         "width": 1280,
         "height": 800,
         "minWidth": 1024,
