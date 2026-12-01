@@ -1,5 +1,5 @@
 [package]
-name = "vagfix-elevate"
+name = "vagstick-elevate"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

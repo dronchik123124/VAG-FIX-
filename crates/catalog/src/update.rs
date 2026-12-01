@@ -6,7 +6,7 @@ use crate::bundle::{Catalog, CatalogVersion};
 use crate::store::{self, CATALOG_FILE, LoadError, SIGNATURE_FILE};
 
 pub const DEFAULT_BASE_URL: &str =
-    "https://github.com/dronchik123124/VAG-FIX-/releases/download/catalog/";
+    "https://github.com/dronchik123124/VAGStick/releases/download/catalog/";
 
 // The bundle is a few hundred kilobytes; anything far larger is not ours.
 const MAX_BYTES: usize = 32 * 1024 * 1024;
@@ -33,7 +33,7 @@ pub struct Update {
 
 pub fn client() -> Result<reqwest::Client, reqwest::Error> {
     reqwest::Client::builder()
-        .user_agent(concat!("VAG-FIX/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("VAGStick/", env!("CARGO_PKG_VERSION")))
         .connect_timeout(Duration::from_secs(15))
         .timeout(Duration::from_secs(120))
         .build()

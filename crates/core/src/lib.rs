@@ -1,4 +1,4 @@
-//! Domain types for VAG FIX. No I/O, so everything here is testable in isolation.
+//! Domain types for VAGStick. No I/O, so everything here is testable in isolation.
 
 pub mod ident;
 pub mod pattern;

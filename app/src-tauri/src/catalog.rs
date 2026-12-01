@@ -4,9 +4,9 @@ use std::time::Duration;
 use serde::{Deserialize, Serialize};
 use tauri::{AppHandle, Manager, Runtime};
 use tauri_specta::Event;
-use vagfix_catalog::store::{self, Store};
-use vagfix_catalog::types::{Brand, Family, Procedure};
-use vagfix_catalog::{Catalog, update};
+use vagstick_catalog::store::{self, Store};
+use vagstick_catalog::types::{Brand, Family, Procedure};
+use vagstick_catalog::{Catalog, update};
 
 use crate::settings;
 
@@ -232,7 +232,7 @@ pub enum FirmwareStatus {
 }
 
 pub fn firmware_status(catalog: &Catalog, train: &str) -> FirmwareStatus {
-    let Ok(train) = vagfix_core::Train::parse(train) else {
+    let Ok(train) = vagstick_core::Train::parse(train) else {
         return FirmwareStatus::NoData;
     };
     let codes: Vec<(String, String)> = catalog
@@ -241,16 +241,16 @@ pub fn firmware_status(catalog: &Catalog, train: &str) -> FirmwareStatus {
         .iter()
         .map(|b| (b.train.clone(), b.code()))
         .collect();
-    let known: Vec<vagfix_core::KnownBuild<'_>> = codes
+    let known: Vec<vagstick_core::KnownBuild<'_>> = codes
         .iter()
-        .map(|(train, build)| vagfix_core::KnownBuild { train, build })
+        .map(|(train, build)| vagstick_core::KnownBuild { train, build })
         .collect();
-    match vagfix_core::train_status(&train, &known) {
-        vagfix_core::TrainStatus::UpToDate => FirmwareStatus::UpToDate,
-        vagfix_core::TrainStatus::NewerKnown(build) => FirmwareStatus::NewerKnown {
+    match vagstick_core::train_status(&train, &known) {
+        vagstick_core::TrainStatus::UpToDate => FirmwareStatus::UpToDate,
+        vagstick_core::TrainStatus::NewerKnown(build) => FirmwareStatus::NewerKnown {
             build: build.to_string(),
         },
-        vagfix_core::TrainStatus::NoData => FirmwareStatus::NoData,
+        vagstick_core::TrainStatus::NoData => FirmwareStatus::NoData,
     }
 }
 
@@ -262,8 +262,8 @@ pub fn train_firmware_status<R: Runtime>(app: AppHandle<R>, train: String) -> Fi
 
 #[cfg(test)]
 mod tests {
-    use vagfix_catalog::types::{AppliesTo, Citation, Date, Step, StepType, Text};
-    use vagfix_catalog::{CatalogVersion, Content};
+    use vagstick_catalog::types::{AppliesTo, Citation, Date, Step, StepType, Text};
+    use vagstick_catalog::{CatalogVersion, Content};
 
     use super::*;
 
@@ -299,9 +299,9 @@ mod tests {
 
     #[test]
     fn firmware_status_uses_catalog_builds() {
-        let build = vagfix_catalog::types::Build {
+        let build = vagstick_catalog::types::Build {
             train: "MHI2_ER_XXX00".into(),
-            kind: vagfix_catalog::types::BuildKind::P,
+            kind: vagstick_catalog::types::BuildKind::P,
             number: "0200".into(),
             mu_version: None,
             software_part_number: None,

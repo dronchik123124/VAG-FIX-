@@ -1,5 +1,5 @@
 [package]
-name = "vagfix-catalog"
+name = "vagstick-catalog"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -16,7 +16,7 @@ serde_path_to_error = { version = "0.1.20", optional = true }
 serde_yaml_ng = { version = "0.10.0", optional = true }
 specta = { version = "=2.0.0-rc.28", features = ["derive"], optional = true }
 thiserror = "2.0.21"
-vagfix-core = { version = "0.1.0", path = "../core" }
+vagstick-core = { version = "0.1.0", path = "../core" }
 
 [features]
 # JSON Schema validation of catalog data, used by xtask.

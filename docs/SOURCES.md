@@ -1,6 +1,6 @@
 # Sources
 
-Everything VAG FIX downloads, links to or learns from, with its status on the date it was last checked. This file is the human-readable side of `catalog/sources`; keep the two in sync.
+Everything VAGStick downloads, links to or learns from, with its status on the date it was last checked. This file is the human-readable side of `catalog/sources`; keep the two in sync.
 
 Last full review: **2026-11-30**.
 
@@ -8,7 +8,7 @@ Status values: **up** (reachable and working), **limited** (works with login, ra
 
 ## How sources are used
 
-- VAG FIX never hosts, mirrors or seeds firmware, map data, toolboxes or logo packs. The catalog stores names, sizes, checksums and links only.
+- VAGStick never hosts, mirrors or seeds firmware, map data, toolboxes or logo packs. The catalog stores names, sizes, checksums and links only.
 - Every downloaded file is checked against a checksum before it reaches a drive. Files with no known checksum are verified against the hashes inside their own `metainfo2.txt` and flagged as "unverified source" in the UI.
 - Automated access (health checks, the knowledge pipeline) respects `robots.txt`, `Content-Signal` headers and published terms. Sites that disallow automated or AI access are link-only.
 - Text from forums is summarised and linked, never copied. Photos are linked, not embedded, unless the site owner gives permission.
@@ -23,7 +23,7 @@ Status values: **up** (reachable and working), **limited** (works with login, ra
 | Ad-hoc MEGA / Google Drive links | Varies | link only | Posted in GitHub issues and Telegram. Unknown provenance; never used without a catalog checksum. |
 | Audi SD Creator / Mirror Server | Official Audi updates | link only | Dealer-only ([TSB MC-10254057](https://static.nhtsa.gov/odi/tsbs/2024/MC-10254057-0001.pdf)). |
 
-Known pitfall: at least one archive file was labelled with a different build than the `release` field inside its `metainfo2.txt` ([#1027](https://github.com/Mr-MIBonk/M.I.B._More-Incredible-Bash/issues/1027)). VAG FIX always trusts `metainfo2.txt` over the file name.
+Known pitfall: at least one archive file was labelled with a different build than the `release` field inside its `metainfo2.txt` ([#1027](https://github.com/Mr-MIBonk/M.I.B._More-Incredible-Bash/issues/1027)). VAGStick always trusts `metainfo2.txt` over the file name.
 
 ## Unit and train lookup
 
@@ -47,9 +47,9 @@ Known pitfall: at least one archive file was labelled with a different build tha
 | [t0chk/Q3Team-MH2p-GEM](https://github.com/t0chk/Q3Team-MH2p-GEM) | MH2p | CC BY-NC-SA 4.0 | 3.7.0 (2026-02-08) | SD, FAT32 |
 | [superkolos/Audi-MIB2-Toolbox](https://github.com/superkolos/Audi-MIB2-Toolbox) | Audi MHI2 | CC0-1.0 | none (last push 2021) | SD, FAT32 |
 
-No project publishes a machine-readable compatibility list. VAG FIX keeps its own table keyed by train prefix and fetches release tags and dates live from the GitHub API, cached to stay under the anonymous rate limit.
+No project publishes a machine-readable compatibility list. VAGStick keeps its own table keyed by train prefix and fetches release tags and dates live from the GitHub API, cached to stay under the anonymous rate limit.
 
-Because of the non-commercial clauses on M.I.B. and the MH2p kits, VAG FIX downloads these from upstream at the user's request and never bundles them.
+Because of the non-commercial clauses on M.I.B. and the MH2p kits, VAGStick downloads these from upstream at the user's request and never bundles them.
 
 ## Navigation maps
 
@@ -75,7 +75,7 @@ Map releases come out twice a year, around June and November. The best release t
 | [SEAT](https://www.seat.co.uk/owners/about-my-car/map-updates/how-to-update-navi-system) / [CUPRA](https://www.cupra.com/en/owners/navigation-map-updates/how-to-update) owner pages | Navi System, Navi System Plus | Free |
 | myAudi | Audi | Login + VIN |
 
-Official install guides that VAG FIX instructions are based on:
+Official install guides that VAGStick instructions are based on:
 
 - [Discover Pro, January 2023](https://app-connect.volkswagen.com/mapupdates/manuals/Discover_Pro_Januar_2023.pdf): card of at least 64 GB, up to 4 hours with the ignition on, resumes after interruption, warns about hidden macOS files.
 - [Discover Media Gen.2, November 2020](https://app-connect.volkswagen.com/mapupdates/manuals/Discover_Media_Gen.2_November_2020.pdf): FAT32 with 4096-byte clusters, only approved SD cards, macOS hidden files break recognition.
@@ -91,13 +91,13 @@ No Ukrainian or OpenStreetMap-based map product exists for MIB units. MIB3 map d
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | `highway=speed_camera`, fuel stations (WOG, Ukrnafta and others), EV chargers | ODbL | Ukrainian mappers cross-check cameras against the police registry. Ukrnafta imported its own station list with permission. |
 | [MapAtlas European Camera Index](https://mapatlas.eu/camera-index) | Speed cameras, 348 in Ukraine | CC BY 4.0 | Snapshot from 2024-05-21, so stale. |
 | [Open Charge Map](https://openchargemap.org/site/about/terms) | EV chargers | CC BY 4.0 for user data | Imported third-party data keeps its own terms. |
-| [SCDB.info](https://www.scdb.info/en/plugin-vw/) | Speed cameras, monthly | Paid, private use only | Cannot be bundled. Users can buy it and let VAG FIX write the file they downloaded. |
+| [SCDB.info](https://www.scdb.info/en/plugin-vw/) | Speed cameras, monthly | Paid, private use only | Cannot be bundled. Users can buy it and let VAGStick write the file they downloaded. |
 | [POIbase](https://www.poibase.com/en/compatible-systems/vw/) | POI and cameras | Account | Notes which units support personal POI. |
 | mibspeedcam | Cameras including Ukraine | unclear | Closed in July 2026. |
 
 The official Ukrainian camera list (426 cameras from 2026-08-20) is published as addresses and road kilometres, not coordinates.
 
-Personal POI format reference: [jimmyH/mypois](https://github.com/jimmyH/mypois) (GPL-2.0, last push 2019). GPL-2.0-only code cannot be combined with this GPL-3.0 project, so VAG FIX implements the format from its documentation, not from that code.
+Personal POI format reference: [jimmyH/mypois](https://github.com/jimmyH/mypois) (GPL-2.0, last push 2019). GPL-2.0-only code cannot be combined with this GPL-3.0 project, so VAGStick implements the format from its documentation, not from that code.
 
 Personal POI is supported on MIB2 Standard and MIB2 High (VW, Škoda, SEAT, Audi MHI2). It is not supported on MIB2.5, MIB3, or Audi C8/D5-generation cars. A map update removes personal POI, so they must be reinstalled afterwards.
 
@@ -118,7 +118,7 @@ How logos work per family is summarised in [PLAN.md](PLAN.md#radio-station-logos
 
 ## Knowledge sources for instructions
 
-| Source | Language | Automated access | Reuse | Use in VAG FIX |
+| Source | Language | Automated access | Reuse | Use in VAGStick |
 |---|---|---|---|---|
 | [driver.top](https://driver.top/exp/470587/) and related posts ([702844](https://driver.top/blog/702844/), [564904](https://driver.top/exp/564904/), [629003](https://driver.top/exp/629003/), [517032](https://driver.top/blog/517032/), [591074](https://driver.top/blog/591074/)) | Ukrainian | Allowed by `robots.txt`; server-rendered, all comments in the first page load | All rights reserved, no reuse license | Summarise and link. Ask for permission before embedding photos (contact: t.me/Drivertop). Do not store commenter names. |
 | [M.I.B. wiki](https://github.com/Mr-MIBonk/M.I.B._More-Incredible-Bash/wiki) | English | GitHub | Code GPL-2.0; wiki license unverified | Install steps, key combinations, SWDL error tables, recovery. |

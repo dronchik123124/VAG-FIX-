@@ -40,7 +40,7 @@ pub fn run() {
         .run(tauri::generate_context!());
 
     if let Err(err) = result {
-        eprintln!("VAG FIX failed to start: {err}");
+        eprintln!("VAGStick failed to start: {err}");
         std::process::exit(1);
     }
 }

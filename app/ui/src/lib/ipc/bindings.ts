@@ -91,7 +91,7 @@ export type Car_Deserialize = {
 	brand?: Brand | null,
 	model?: string | null,
 	year?: number | null,
-	/**  Canonical train as printed by vagfix-core. */
+	/**  Canonical train as printed by vagstick-core. */
 	train: string,
 	mu_version?: string | null,
 	hardware_part_number?: string | null,
@@ -109,7 +109,7 @@ export type Car_Serialize = {
 	brand: Brand | null,
 	model: string | null,
 	year: number | null,
-	/**  Canonical train as printed by vagfix-core. */
+	/**  Canonical train as printed by vagstick-core. */
 	train: string,
 	mu_version: string | null,
 	hardware_part_number: string | null,

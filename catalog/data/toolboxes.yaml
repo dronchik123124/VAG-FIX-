@@ -18,7 +18,7 @@
     - source: mib_toolbox
       url: https://github.com/Mr-MIBonk/M.I.B._More-Incredible-Bash
   checked: 2026-11-30
-  todo: SOURCES.md lists MHIG, MHI2 and MHI2Q; mib25_high is included because vagfix-core files MHI2 VWG13 trains there.
+  todo: SOURCES.md lists MHIG, MHI2 and MHI2Q; mib25_high is included because vagstick-core files MHI2 VWG13 trains there.
 
 - id: jilleb_mib2_toolbox
   name: jilleb/mib2-toolbox

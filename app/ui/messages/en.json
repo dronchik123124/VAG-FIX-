@@ -1,6 +1,6 @@
 {
   "$schema": "https://inlang.com/schema/inlang-message-format",
-  "app_name": "VAG FIX",
+  "app_name": "VAGStick",
   "common": {
     "close": "Close",
     "copy": "Copy",
@@ -52,7 +52,7 @@
     "decoded_build": "Build",
     "decoded_raw": "Not decoded",
     "unsupported_title": "Recognised, not supported yet",
-    "unsupported_body": "VAG FIX recognises {family} units but cannot prepare drives for them yet.",
+    "unsupported_body": "VAGStick recognises {family} units but cannot prepare drives for them yet.",
     "where_title": "Where do I find this?",
     "where_generic": "The train is shown on the head unit's software version screen. How to open it depends on the brand and the unit. Step-by-step guides will appear in Guides.",
     "where_open_guides": "Open Guides",
@@ -135,7 +135,7 @@
     "garage_not_found": "This car is no longer in the garage.",
     "garage_read_failed": "The garage could not be read. Restart the app and try again.",
     "garage_save_failed": "The car could not be saved. Check that the disk has free space and try again.",
-    "garage_newer_version": "The garage was saved by a newer version of VAG FIX. Update the app to open it."
+    "garage_newer_version": "The garage was saved by a newer version of VAGStick. Update the app to open it."
   },
   "example_drive_count": [
     {

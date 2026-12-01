@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/dronchik123124/VAG-FIX-/main/catalog/schema/procedure.schema.json",
+  "$id": "https://raw.githubusercontent.com/dronchik123124/VAGStick/main/catalog/schema/procedure.schema.json",
   "title": "Procedure",
   "description": "Instructions as data, rendered by the guide engine.",
   "type": "object",
