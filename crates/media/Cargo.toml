@@ -8,6 +8,10 @@ publish.workspace = true
 
 [dependencies]
 
+[dev-dependencies]
+proptest = "1.12.0"
+tempfile = "3.27.0"
+
 [lints.rust]
 # Raw device I/O needs FFI; every unsafe block carries a SAFETY comment.
 unsafe_code = "deny"
