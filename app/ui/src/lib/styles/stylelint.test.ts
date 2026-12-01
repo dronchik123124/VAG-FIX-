@@ -1,8 +1,10 @@
+import { fileURLToPath } from 'node:url';
 import stylelint from 'stylelint';
 import { describe, expect, it } from 'vitest';
 import config from '../../../stylelint.config.js';
 
-const root = new URL('../../../', import.meta.url).pathname;
+// URL.pathname gives /D:/... on Windows, and stylelint globs need forward slashes.
+const root = fileURLToPath(new URL('../../../', import.meta.url)).replaceAll('\\', '/');
 
 async function lint(file: string) {
   // The fixtures are excluded from `pnpm lint`; lint them here with the same rules.
