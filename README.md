@@ -7,7 +7,7 @@
 Identify the unit, pick what to install, insert the drives. VAG FIX finds the right firmware, toolbox, maps, POI and station logos, verifies them, writes clean drives and walks you through the update step by step.
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
-![Status: planning](https://img.shields.io/badge/status-planning-lightgrey)
+![Status: in development](https://img.shields.io/badge/status-in%20development-yellow)
 ![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS-informational)
 ![Built with Rust and Tauri](https://img.shields.io/badge/built%20with-Rust%20%2B%20Tauri%202-orange)
 
@@ -16,7 +16,7 @@ Identify the unit, pick what to install, insert the drives. VAG FIX finds the ri
 </div>
 
 > [!IMPORTANT]
-> VAG FIX is in the planning stage. There is no release to download yet. The plan and the research behind it are in [docs/](docs/).
+> VAG FIX is in active development. There is no release to download yet. The app shell, unit identification and the garage work; drive preparation is being built now. See the [roadmap](#roadmap) for progress.
 
 > [!WARNING]
 > Modifying an infotainment unit can void your warranty and, if something goes wrong, leave the unit unusable. VAG FIX is built to reduce that risk, not remove it. You act at your own risk. VAG FIX is not affiliated with or endorsed by Volkswagen AG or any of its brands.
@@ -92,23 +92,23 @@ Details and the reasoning are in [docs/PLAN.md](docs/PLAN.md#7-architecture).
 
 ## Roadmap
 
-| Milestone | Scope |
-|---|---|
-| M0 | Foundations: workspace, CI, app shell, design tokens, themes, translations |
-| M1 | Unit identification, catalog, garage |
-| M2 | Drive detection and writing, verification, backup guard |
-| M3 | Downloads, mirrors, package verification |
-| M4 | End-to-end flows for MIB2 High / MIB2.5 and MIB2 Standard Technisat |
-| M5 | Ukrainian POI and station logos, Gracenote |
-| M6 | AI assistant and knowledge pipeline |
-| M7 | MIB3, Audi MMI 3G / 3G+, Audi MIB2+ |
-| M8 | Signed installers, auto-update, documentation site: release 1.0 |
+| Milestone | Scope | Status |
+|---|---|---|
+| M0 | Foundations: workspace, CI, app shell, design tokens, themes, translations | Done |
+| M1 | Unit identification, catalog, garage | Done |
+| M2 | Drive detection and writing, verification, backup guard | In progress |
+| M3 | Downloads, mirrors, package verification | Planned |
+| M4 | End-to-end flows for MIB2 High / MIB2.5 and MIB2 Standard Technisat | Planned |
+| M5 | Ukrainian POI and station logos, Gracenote | Planned |
+| M6 | AI assistant and knowledge pipeline | Planned |
+| M7 | MIB3, Audi MMI 3G / 3G+, Audi MIB2+ | Planned |
+| M8 | Signed installers, auto-update, documentation site: release 1.0 | Planned |
 
 Exit criteria for each milestone are in the [plan](docs/PLAN.md#12-roadmap).
 
 ## Contributing
 
-Contributions are welcome once the M0 scaffold lands. The most valuable help does not need Rust:
+Contributions are welcome. The most valuable help does not need Rust:
 
 - **Testing on real units.** If you own a MIB3, Audi MMI 3G/3G+ or Audi MIB2+ unit and are willing to test, open an issue.
 - **Catalog data.** Trains, builds, part numbers, package checksums and working procedures, with sources.
