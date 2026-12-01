@@ -1,0 +1,6 @@
+# Prettier, rustfmt and the tests expect LF; Windows checkouts would otherwise get CRLF.
+* text=auto eol=lf
+
+*.png binary
+*.ico binary
+*.icns binary
