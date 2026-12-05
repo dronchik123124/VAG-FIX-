@@ -39,6 +39,21 @@ pub enum MediaError {
     UnsupportedFileType { path: PathBuf },
     #[error("{path} changed while it was being written")]
     SourceChanged { path: String },
+    #[error(
+        "the volume is {actual_label:?} with {actual_size} bytes, not the confirmed {expected_label:?} with {expected_size} bytes"
+    )]
+    VolumeMismatch {
+        expected_label: String,
+        expected_size: u64,
+        actual_label: String,
+        actual_size: u64,
+    },
+    #[error("{path:?} cannot be removed: {reason}")]
+    InvalidRemovePath { path: String, reason: NameError },
+    #[error(
+        "the job writes {path} but the volume already has {existing}, which the job does not remove"
+    )]
+    Occupied { path: String, existing: String },
     #[error(transparent)]
     Io(#[from] io::Error),
 }
@@ -67,6 +82,32 @@ pub enum NameError {
     InvalidCharacter,
     #[error("ends with a space or a dot, which Windows strips")]
     TrailingSpaceOrDot,
+}
+
+impl MediaError {
+    /// Stable identifier for the UI, which translates `error.<code>`.
+    pub fn code(&self) -> &'static str {
+        match self {
+            MediaError::DeviceTooSmall { .. } => "device_too_small",
+            MediaError::DeviceTooLarge { .. } => "device_too_large",
+            MediaError::SectorSize(_) => "sector_size",
+            MediaError::ClusterSize(_) => "cluster_size",
+            MediaError::Label { .. } => "invalid_label",
+            MediaError::VolumeTooSmall { .. } => "volume_too_small",
+            MediaError::VolumeTooLarge { .. } => "volume_too_large",
+            MediaError::NoPartition => "no_fat32_partition",
+            MediaError::NotFat32 => "not_fat32",
+            MediaError::FileTooLarge { .. } => "file_too_large",
+            MediaError::InvalidName { .. } => "invalid_name",
+            MediaError::NameCollision { .. } => "name_collision",
+            MediaError::UnsupportedFileType { .. } => "unsupported_file_type",
+            MediaError::SourceChanged { .. } => "staging_changed",
+            MediaError::VolumeMismatch { .. } => "volume_mismatch",
+            MediaError::InvalidRemovePath { .. } => "invalid_remove_path",
+            MediaError::Occupied { .. } => "volume_occupied",
+            MediaError::Io(_) => "io",
+        }
+    }
 }
 
 impl From<fatfs::Error<io::Error>> for MediaError {

@@ -38,6 +38,14 @@ impl TreePlan {
     pub fn total_bytes(&self) -> u64 {
         self.total_bytes
     }
+
+    /// Volume paths in write order, with whether each is a directory.
+    pub(crate) fn paths(&self) -> impl Iterator<Item = (&str, bool)> {
+        self.entries.iter().map(|e| match e {
+            PlannedEntry::Dir { path } => (path.as_str(), true),
+            PlannedEntry::File { path, .. } => (path.as_str(), false),
+        })
+    }
 }
 
 /// Checks a name against what FAT long file names allow.
@@ -133,6 +141,48 @@ fn join(prefix: &str, name: &str) -> String {
     } else {
         format!("{prefix}/{name}")
     }
+}
+
+/// The manifest the planned tree will produce, hashed from the staging
+/// files. The app builds it before a job so the writer can prove the drive
+/// holds what was staged.
+pub fn hash_tree(plan: &TreePlan) -> Result<Manifest, MediaError> {
+    let mut manifest = Manifest::default();
+    let mut buf = vec![0u8; BUFFER_SIZE];
+    for entry in &plan.entries {
+        let (path, kind) = match entry {
+            PlannedEntry::Dir { path } => (path, EntryKind::Dir),
+            PlannedEntry::File { path, source, size } => {
+                let mut input = File::open(source)?;
+                let mut hasher = Sha256::new();
+                let mut read = 0u64;
+                loop {
+                    let n = input.read(&mut buf)?;
+                    if n == 0 {
+                        break;
+                    }
+                    read += n as u64;
+                    hasher.update(&buf[..n]);
+                }
+                if read != *size {
+                    return Err(MediaError::SourceChanged { path: path.clone() });
+                }
+                let sha256 = hasher.finalize().into();
+                (
+                    path,
+                    EntryKind::File {
+                        size: *size,
+                        sha256,
+                    },
+                )
+            }
+        };
+        manifest.entries.push(ManifestEntry {
+            path: path.clone(),
+            kind,
+        });
+    }
+    Ok(manifest)
 }
 
 /// Writes the planned tree into the volume and returns the manifest of what
@@ -261,6 +311,17 @@ pub(crate) mod tests {
             .collect();
         names.sort();
         names
+    }
+
+    #[test]
+    fn hash_tree_predicts_the_written_manifest() {
+        let staging = tempfile::tempdir().unwrap();
+        sample_tree(staging.path());
+        let plan = plan_tree(staging.path()).unwrap();
+        let predicted = hash_tree(&plan).unwrap();
+        let (mut device, partition) = formatted(4 * GIB);
+        let volume = open_volume(&mut device, &partition).unwrap();
+        assert_eq!(write_tree(&volume, &plan, |_, _| {}).unwrap(), predicted);
     }
 
     #[test]

@@ -5354,6 +5354,16 @@ dependencies = [
 [[package]]
 name = "vagflash-elevate"
 version = "0.1.0"
+dependencies = [
+ "libc",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror 2.0.21",
+ "uuid",
+ "vagflash-media",
+ "windows",
+]
 
 [[package]]
 name = "vagflash-fetch"
@@ -5368,11 +5378,16 @@ name = "vagflash-media"
 version = "0.1.0"
 dependencies = [
  "fatfs",
+ "libc",
  "mbrman",
+ "plist",
  "proptest",
+ "serde",
+ "serde_json",
  "sha2 0.11.3",
  "tempfile",
  "thiserror 2.0.21",
+ "windows",
 ]
 
 [[package]]

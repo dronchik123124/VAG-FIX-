@@ -11,10 +11,28 @@ publish.workspace = true
 # directories and gives first-level ".." the root cluster; fsck_msdos rejects both.
 fatfs = { git = "https://github.com/rafalh/rust-fatfs", rev = "38b3a7950bf0e765e34286d1dfe76c519ee347e2" }
 mbrman = "0.7.0"
+plist = "1.10.5"
+serde = { version = "1.0.229", features = ["derive"] }
 sha2 = "0.11.3"
 thiserror = "2.0.21"
 
+[target.'cfg(unix)'.dependencies]
+libc = "0.2.191"
+
+# 0.62 to share the copy Tauri already pulls in.
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62.2", features = [
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Ioctl",
+    "Win32_System_SystemInformation",
+] }
+
 [dev-dependencies]
+serde_json = "1.0.154"
 proptest = "1.12.0"
 tempfile = "3.27.0"
 

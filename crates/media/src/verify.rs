@@ -1,6 +1,7 @@
 use std::collections::BTreeMap;
 use std::io::Read;
 
+use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
 use crate::block::BlockDevice;
@@ -18,7 +19,7 @@ const OS_JUNK: &[&str] = &[
     "System Volume Information",
 ];
 
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct VerifyReport {
     pub missing: Vec<String>,
     pub mismatched: Vec<Mismatch>,
@@ -31,13 +32,14 @@ impl VerifyReport {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Mismatch {
     pub path: String,
     pub problem: MismatchKind,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
 pub enum MismatchKind {
     ExpectedFile,
     ExpectedDir,
@@ -47,7 +49,7 @@ pub enum MismatchKind {
 
 /// An entry on the volume the job did not put there. Directories are
 /// reported once, without their contents.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Unexpected {
     pub path: String,
     pub is_dir: bool,
@@ -64,6 +66,26 @@ fn is_os_junk(name: &str) -> bool {
 pub fn verify_volume<D: BlockDevice>(
     volume: &Volume<D>,
     manifest: &Manifest,
+    progress: impl FnMut(u64, u64),
+) -> Result<VerifyReport, MediaError> {
+    verify_with_kept(volume, manifest, &BTreeMap::new(), progress)
+}
+
+/// An entry that was on the volume before a clean-mode job and must still be
+/// there, unchanged in kind and size, afterwards.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Kept {
+    Dir,
+    File { size: u64 },
+}
+
+/// Like [`verify_volume`], but entries in `kept` are allowed on the volume and
+/// reported missing or mismatched if they are gone or changed size. Kept OS
+/// junk is still reported as unexpected.
+pub(crate) fn verify_with_kept<D: BlockDevice>(
+    volume: &Volume<D>,
+    manifest: &Manifest,
+    kept: &BTreeMap<String, Kept>,
     mut progress: impl FnMut(u64, u64),
 ) -> Result<VerifyReport, MediaError> {
     let mut expected: BTreeMap<&str, &EntryKind> = BTreeMap::new();
@@ -85,6 +107,7 @@ pub fn verify_volume<D: BlockDevice>(
 
     let mut walk = Walk {
         expected,
+        kept: kept.iter().map(|(p, k)| (p.as_str(), *k)).collect(),
         report: VerifyReport::default(),
         total: manifest.total_file_bytes(),
         done: 0,
@@ -93,12 +116,19 @@ pub fn verify_volume<D: BlockDevice>(
     progress(0, walk.total);
     walk.dir(volume.root_dir(), "", &mut progress)?;
     let mut report = walk.report;
-    report.missing = walk.expected.keys().map(|p| (*p).to_owned()).collect();
+    report.missing = walk
+        .expected
+        .keys()
+        .chain(walk.kept.keys())
+        .map(|p| (*p).to_owned())
+        .collect();
+    report.missing.sort();
     Ok(report)
 }
 
 struct Walk<'m> {
     expected: BTreeMap<&'m str, &'m EntryKind>,
+    kept: BTreeMap<&'m str, Kept>,
     report: VerifyReport,
     total: u64,
     done: u64,
@@ -123,12 +153,17 @@ impl Walk<'_> {
             } else {
                 format!("{prefix}/{name}")
             };
+            let kept = self.kept.remove(path.as_str());
             let Some(kind) = self.expected.remove(path.as_str()) else {
-                self.report.unexpected.push(Unexpected {
-                    os_junk: is_os_junk(&name),
-                    is_dir: entry.is_dir(),
-                    path,
-                });
+                let os_junk = is_os_junk(&name);
+                match kept {
+                    Some(kept) if !os_junk => self.kept(entry, kept, path, progress)?,
+                    _ => self.report.unexpected.push(Unexpected {
+                        os_junk,
+                        is_dir: entry.is_dir(),
+                        path,
+                    }),
+                }
                 continue;
             };
             match (kind, entry.is_dir()) {
@@ -174,6 +209,32 @@ impl Walk<'_> {
                     }
                 }
             }
+        }
+        Ok(())
+    }
+
+    fn kept<D: BlockDevice>(
+        &mut self,
+        entry: crate::fat::VolumeEntry<'_, D>,
+        kept: Kept,
+        path: String,
+        progress: &mut impl FnMut(u64, u64),
+    ) -> Result<(), MediaError> {
+        match (kept, entry.is_dir()) {
+            (Kept::Dir, true) => self.dir(entry.to_dir(), &path, progress)?,
+            (Kept::Dir, false) => self.mismatch(path, MismatchKind::ExpectedDir),
+            (Kept::File { .. }, true) => self.mismatch(path, MismatchKind::ExpectedFile),
+            (Kept::File { size }, false) if entry.len() != size => {
+                let actual = entry.len();
+                self.mismatch(
+                    path,
+                    MismatchKind::Size {
+                        expected: size,
+                        actual,
+                    },
+                );
+            }
+            (Kept::File { .. }, false) => {}
         }
         Ok(())
     }

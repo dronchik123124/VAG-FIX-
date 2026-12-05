@@ -3,24 +3,32 @@
 
 mod aligned;
 mod block;
+mod clean;
+mod drives;
 mod error;
 mod fat;
 mod manifest;
 mod mbr;
+mod raw;
 mod verify;
 mod writer;
 
 pub use aligned::{Aligned, DeviceRange};
 pub use block::{BlockDevice, ImageFile, MemoryDevice};
+pub use clean::{CleanReport, CleanStage, VolumeIdentity, clean_volume, read_identity};
+pub use drives::{
+    Bus, DriveInfo, DriveWatcher, DrivesResult, POLL_INTERVAL, is_target, list_drives, list_targets,
+};
 pub use error::{LabelError, MediaError, NameError};
 pub use fat::{
-    DEFAULT_CLUSTER_SIZE, FormatOptions, Volume, VolumeLabel, format_fat32, min_fat32_size,
-    open_volume,
+    DEFAULT_CLUSTER_SIZE, FormatOptions, Volume, VolumeLabel, check_format, format_fat32,
+    min_fat32_size, open_volume,
 };
 pub use manifest::{EntryKind, Manifest, ManifestEntry};
 pub use mbr::{
     ALIGNMENT, PARTITION_TYPE_FAT32_LBA, Partition, plan_partition, read_partition,
     write_partition_table,
 };
+pub use raw::RawDevice;
 pub use verify::{Mismatch, MismatchKind, Unexpected, VerifyReport, verify_volume};
-pub use writer::{MAX_FILE_SIZE, TreePlan, check_name, plan_tree, write_tree};
+pub use writer::{MAX_FILE_SIZE, TreePlan, check_name, hash_tree, plan_tree, write_tree};

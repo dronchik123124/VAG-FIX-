@@ -21,6 +21,12 @@ pub type VolumeDir<'a, D> = fatfs::Dir<
     fatfs::DefaultTimeProvider,
     fatfs::LossyOemCpConverter,
 >;
+pub type VolumeEntry<'a, D> = fatfs::DirEntry<
+    'a,
+    StdIoWrapper<DeviceRange<D>>,
+    fatfs::DefaultTimeProvider,
+    fatfs::LossyOemCpConverter,
+>;
 
 /// An 11-byte FAT volume label, as stored in the boot sector.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -135,6 +141,12 @@ fn check_volume(len: u64, sector_size: u32, cluster_size: u32) -> Result<u32, Me
         return Err(too_large);
     }
     Ok(sectors)
+}
+
+/// Checks that `format_fat32` would accept these options on this partition,
+/// so a job can refuse before it wipes the partition table.
+pub fn check_format(partition: &Partition, options: &FormatOptions) -> Result<(), MediaError> {
+    check_volume(partition.len(), partition.sector_size, options.cluster_size).map(|_| ())
 }
 
 /// Formats the partition as FAT32. Nothing is written if the options or the
