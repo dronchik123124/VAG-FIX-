@@ -29,6 +29,8 @@ sys-locale = "0.3"
 thiserror = "2"
 vagflash-catalog = { version = "0.1.0", path = "../../crates/catalog", features = ["specta", "update"] }
 vagflash-core = { version = "0.1.0", path = "../../crates/core" }
+vagflash-elevate = { version = "0.1.0", path = "../../crates/elevate" }
+vagflash-media = { version = "0.1.0", path = "../../crates/media" }
 tokio = { version = "1.54.1", features = ["time"] }
 tracing = "0.1.44"
 tracing-subscriber = { version = "0.3.23", default-features = false, features = ["fmt", "ansi", "std"] }

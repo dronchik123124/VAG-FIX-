@@ -1,5 +1,6 @@
 mod boot;
 mod catalog;
+mod drives;
 mod error;
 mod garage;
 mod identify;
@@ -34,6 +35,7 @@ pub fn run() {
             builder.mount_events(app);
             catalog::init(app.handle())?;
             garage::init(app.handle())?;
+            drives::init(app.handle())?;
             boot::create_main_window(app)?;
             Ok(())
         })

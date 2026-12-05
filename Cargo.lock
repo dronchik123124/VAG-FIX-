@@ -5316,6 +5316,8 @@ dependencies = [
  "uuid",
  "vagflash-catalog",
  "vagflash-core",
+ "vagflash-elevate",
+ "vagflash-media",
 ]
 
 [[package]]

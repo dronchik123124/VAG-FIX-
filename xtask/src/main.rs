@@ -2,6 +2,7 @@ use clap::{Parser, Subcommand};
 
 mod catalog;
 mod lint_ui;
+mod writer;
 
 #[derive(Parser)]
 #[command(name = "xtask", about = "Repository maintenance tasks for VAG Flash")]
@@ -19,11 +20,18 @@ enum Command {
     },
     /// Check UI sources and messages against the product rules.
     LintUi(lint_ui::Args),
+    /// Build vagflash-writer.exe as a Tauri sidecar for a Windows bundle.
+    Writer(writer::Args),
 }
 
 fn main() -> anyhow::Result<()> {
     match Cli::parse().command {
         Command::Catalog { command } => catalog::run(command),
         Command::LintUi(args) => lint_ui::run(args),
+        Command::Writer(args) => writer::run(args, &repo_root()),
     }
+}
+
+fn repo_root() -> std::path::PathBuf {
+    std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("..")
 }

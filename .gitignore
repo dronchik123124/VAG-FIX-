@@ -9,6 +9,7 @@ node_modules/
 # Tauri
 /app/src-tauri/target/
 /app/src-tauri/gen/
+/app/src-tauri/binaries/
 
 # Local Claude Code settings
 .claude/settings.local.json
