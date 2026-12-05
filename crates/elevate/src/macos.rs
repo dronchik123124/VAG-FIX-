@@ -14,6 +14,7 @@ use std::process::{Command, Stdio};
 use vagflash_media::{RawDevice, list_drives};
 
 use crate::job::{Job, JobError, JobReport, Stage, run_on_device, validate};
+use crate::mount_guard::MountGuard;
 
 #[repr(C)]
 struct AuthorizationItem {
@@ -95,18 +96,6 @@ fn authorize(path: &str) -> Result<Authorization, JobError> {
         return Err(JobError::AuthorizationDenied);
     }
     Ok(Authorization(authorization))
-}
-
-fn unmount_disk(bsd_name: &str) -> Result<(), JobError> {
-    let output = Command::new("/usr/sbin/diskutil")
-        .args(["unmountDisk", &format!("/dev/{bsd_name}")])
-        .output()?;
-    if !output.status.success() {
-        return Err(JobError::Unmount(
-            String::from_utf8_lossy(&output.stderr).trim().to_owned(),
-        ));
-    }
-    Ok(())
 }
 
 fn open_with_authopen(path: &str, authorization: &Authorization) -> Result<File, JobError> {
@@ -191,10 +180,21 @@ pub(crate) fn run_privileged(
     progress(Stage::Prepare, 0, 1);
     validate(job, &list_drives()?)?;
     let authorization = authorize(&job.target.os_path)?;
-    unmount_disk(&job.target.id)?;
+    // Registered before the unmount and kept past the eject, so macOS never
+    // gets a window to mount the card and write its own files to it.
+    let guard = MountGuard::register(&job.target.id)?;
+    guard.unmount()?;
     // Drives can be swapped while the password dialog is open.
     validate(job, &list_drives()?)?;
     let file = open_with_authopen(&job.target.os_path, &authorization)?;
     drop(authorization);
-    run_on_device(job, RawDevice::from_file(file)?, progress)
+    // run_on_device closes the descriptor before returning; eject fails while
+    // it is open.
+    let mut report = run_on_device(job, RawDevice::from_file(file)?, progress)?;
+    progress(Stage::Eject, 0, 1);
+    // The data is written and verified by now, so a failed eject is reported
+    // rather than turned into a failed job.
+    report.ejected = guard.eject().is_ok();
+    progress(Stage::Eject, 1, 1);
+    Ok(report)
 }

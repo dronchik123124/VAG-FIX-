@@ -4,7 +4,7 @@
 // allow-unwrap-in-tests does not cover helper functions in integration tests.
 #![allow(clippy::unwrap_used)]
 
-use std::io::Cursor;
+use std::io::{Cursor, Write};
 use std::path::{Path, PathBuf};
 
 use vagflash_elevate::{
@@ -51,6 +51,9 @@ fn format_job(image: &Path, staging: &Path) -> Job {
             label: "VAGFLASH_TB".into(),
             cluster_size: 4096,
             volume_id: 0x5EED,
+            backup_markers: Vec::new(),
+            saved_backup: None,
+            capacity_check: false,
         },
         staging: staging.to_owned(),
         manifest: manifest(staging),
@@ -226,12 +229,18 @@ fn bad_format_options_are_refused_before_writing() {
             label: "lowercase".into(),
             cluster_size: 4096,
             volume_id: 1,
+            backup_markers: Vec::new(),
+            saved_backup: None,
+            capacity_check: false,
         },
         // 32 KiB clusters need a volume over 2 GiB.
         Operation::Format {
             label: "VAGFLASH".into(),
             cluster_size: 32 * 1024,
             volume_id: 1,
+            backup_markers: Vec::new(),
+            saved_backup: None,
+            capacity_check: false,
         },
     ] {
         let job = Job {
@@ -245,6 +254,95 @@ fn bad_format_options_are_refused_before_writing() {
         );
     }
     assert!(first_mib_is_zero(&image));
+}
+
+#[test]
+fn a_toolbox_backup_blocks_formatting_until_it_is_saved() {
+    let (dir, image, staging) = setup();
+    run(&format_job(&image, &staging), vec![drive(&image)])
+        .0
+        .unwrap();
+    // What a toolbox leaves after installation. The marker is synthetic: the
+    // catalog has no real backup_markers yet.
+    {
+        let mut device = ImageFile::open(&image, 512).unwrap();
+        let partition = read_partition(&mut device).unwrap();
+        let volume = open_volume(&mut device, &partition).unwrap();
+        let root = volume.root_dir();
+        root.create_dir("Backup").unwrap();
+        root.create_dir("Backup/unit").unwrap();
+        root.create_file("Backup/unit/eeprom.bin")
+            .unwrap()
+            .write_all(&[0xEE; 8192])
+            .unwrap();
+        drop(root);
+        volume.unmount().unwrap();
+    }
+    let markers = vec!["backup/".to_owned()];
+    let format_with = |saved_backup: Option<PathBuf>| Job {
+        operation: Operation::Format {
+            label: "VAGFLASH_TB".into(),
+            cluster_size: 4096,
+            volume_id: 0x5EED,
+            backup_markers: markers.clone(),
+            saved_backup,
+            capacity_check: false,
+        },
+        ..format_job(&image, &staging)
+    };
+
+    let err = run(&format_with(None), vec![drive(&image)]).0.unwrap_err();
+    assert_eq!(err.code(), "backup_not_saved");
+    assert!(files(&image).contains(&"Backup/unit/eeprom.bin".to_owned()));
+
+    let destination = dir.path().join("backups/unassigned/20261205T000000Z");
+    let save = Job {
+        operation: Operation::SaveBackup {
+            markers: markers.clone(),
+            destination: destination.clone(),
+        },
+        ..format_job(&image, &staging)
+    };
+    let report = run(&save, vec![drive(&image)]).0.unwrap();
+    assert_eq!(report.backup.unwrap().total_file_bytes(), 8192);
+    assert_eq!(
+        std::fs::read(destination.join("files/Backup/unit/eeprom.bin")).unwrap(),
+        vec![0xEE; 8192]
+    );
+
+    let report = run(&format_with(Some(destination)), vec![drive(&image)])
+        .0
+        .unwrap();
+    assert!(report.verify.is_clean(), "{:?}", report.verify);
+    assert!(!files(&image).iter().any(|f| f.starts_with("Backup")));
+}
+
+#[test]
+fn the_capacity_check_runs_before_formatting() {
+    let (_dir, image, staging) = setup();
+    let job = Job {
+        operation: Operation::Format {
+            label: "VAGFLASH_TB".into(),
+            cluster_size: 4096,
+            volume_id: 0x5EED,
+            backup_markers: Vec::new(),
+            saved_backup: None,
+            capacity_check: true,
+        },
+        ..format_job(&image, &staging)
+    };
+    let (result, stages) = run(&job, vec![drive(&image)]);
+    assert!(result.unwrap().verify.is_clean());
+    assert_eq!(
+        stages,
+        [
+            Stage::Prepare,
+            Stage::Capacity,
+            Stage::Format,
+            Stage::Write,
+            Stage::Verify
+        ]
+    );
 }
 
 #[test]

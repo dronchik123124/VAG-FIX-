@@ -3,8 +3,9 @@ use std::path::PathBuf;
 use serde::{Deserialize, Serialize};
 use vagflash_media::{
     BlockDevice, DriveInfo, FormatOptions, Manifest, MediaError, VerifyReport, VolumeIdentity,
-    VolumeLabel, check_format, clean_volume, format_fat32, hash_tree, is_target, open_volume,
-    plan_partition, plan_tree, verify_volume, write_partition_table, write_tree,
+    VolumeLabel, check_backup_saved, check_capacity, check_format, clean_volume, format_fat32,
+    hash_tree, is_target, open_volume, plan_partition, plan_tree, save_backup, verify_volume,
+    write_partition_table, write_tree,
 };
 
 /// Everything the writer needs, sent from the app to the privileged side.
@@ -12,9 +13,10 @@ use vagflash_media::{
 pub struct Job {
     pub target: Target,
     pub operation: Operation,
-    /// The tree to put on the drive.
+    /// The tree to put on the drive. Unused by [`Operation::SaveBackup`].
     pub staging: PathBuf,
-    /// What the staging tree held when the user confirmed the job.
+    /// What the staging tree held when the user confirmed the job. Unused by
+    /// [`Operation::SaveBackup`].
     pub manifest: Manifest,
 }
 
@@ -46,6 +48,17 @@ pub enum Operation {
         label: String,
         cluster_size: u32,
         volume_id: u32,
+        /// `backup_markers` of every toolbox in the catalog. A drive holding
+        /// any of them is formatted only if `saved_backup` matches it.
+        #[serde(default)]
+        backup_markers: Vec<String>,
+        /// A folder made by [`Operation::SaveBackup`] from this drive.
+        #[serde(default)]
+        saved_backup: Option<PathBuf>,
+        /// Sample the whole drive for fake capacity before formatting. It
+        /// overwrites data, which is why only a format job may ask for it.
+        #[serde(default)]
+        capacity_check: bool,
     },
     /// Keep the filesystem, delete `remove`, then the files.
     Clean {
@@ -53,15 +66,23 @@ pub enum Operation {
         volume_size: u64,
         remove: Vec<String>,
     },
+    /// Read only: copy the unit backup found under `markers` into
+    /// `destination`, which must not exist yet.
+    SaveBackup {
+        markers: Vec<String>,
+        destination: PathBuf,
+    },
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Stage {
     Prepare,
+    Capacity,
     Format,
     Write,
     Verify,
+    Eject,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -69,6 +90,12 @@ pub struct JobReport {
     /// Paths clean mode deleted.
     pub removed: Vec<String>,
     pub verify: VerifyReport,
+    /// What [`Operation::SaveBackup`] copied.
+    #[serde(default)]
+    pub backup: Option<Manifest>,
+    /// The drive was ejected after the job. Only macOS ejects.
+    #[serde(default)]
+    pub ejected: bool,
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -135,6 +162,18 @@ pub fn validate<'a>(job: &Job, drives: &'a [DriveInfo]) -> Result<&'a DriveInfo,
     Ok(drive)
 }
 
+/// Per-job salt for the capacity patterns, so blocks left on a card by an
+/// earlier run never pass for this run's.
+fn random_id() -> u64 {
+    use std::hash::{BuildHasher, Hasher};
+    let mut hasher = std::collections::hash_map::RandomState::new().build_hasher();
+    if let Ok(now) = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH) {
+        hasher.write_u128(now.as_nanos());
+    }
+    hasher.write_u32(std::process::id());
+    hasher.finish()
+}
+
 fn check_manifest(actual: &Manifest, job: &Job) -> Result<(), JobError> {
     if actual.sorted() != job.manifest.sorted() {
         return Err(JobError::StagingChanged);
@@ -153,16 +192,34 @@ pub fn run_on_device<D: BlockDevice>(
         return Err(JobError::DriveChanged { field: "size" });
     }
     progress(Stage::Prepare, 0, 1);
-    let plan = plan_tree(&job.staging)?;
-    check_manifest(&hash_tree(&plan)?, job)?;
-    progress(Stage::Prepare, 1, 1);
+    let mut prepare = || -> Result<_, JobError> {
+        let plan = plan_tree(&job.staging)?;
+        check_manifest(&hash_tree(&plan)?, job)?;
+        progress(Stage::Prepare, 1, 1);
+        Ok(plan)
+    };
 
     match &job.operation {
+        Operation::SaveBackup {
+            markers,
+            destination,
+        } => {
+            let backup = save_backup(&mut device, markers, destination)?;
+            progress(Stage::Prepare, 1, 1);
+            Ok(JobReport {
+                backup: Some(backup),
+                ..JobReport::default()
+            })
+        }
         Operation::Format {
             label,
             cluster_size,
             volume_id,
+            backup_markers,
+            saved_backup,
+            capacity_check,
         } => {
+            let plan = prepare()?;
             let options = FormatOptions {
                 label: VolumeLabel::new(label)?,
                 cluster_size: *cluster_size,
@@ -172,6 +229,12 @@ pub fn run_on_device<D: BlockDevice>(
                 &plan_partition(device.len(), device.sector_size())?,
                 &options,
             )?;
+            check_backup_saved(&mut device, backup_markers, saved_backup.as_deref())?;
+            if *capacity_check {
+                check_capacity(&mut device, random_id(), |done, total| {
+                    progress(Stage::Capacity, done, total)
+                })?;
+            }
 
             progress(Stage::Format, 0, 1);
             let partition = write_partition_table(&mut device, volume_id.to_le_bytes())?;
@@ -188,8 +251,8 @@ pub fn run_on_device<D: BlockDevice>(
             volume.unmount().map_err(MediaError::from)?;
             check_manifest(&written, job)?;
             Ok(JobReport {
-                removed: Vec::new(),
                 verify,
+                ..JobReport::default()
             })
         }
         Operation::Clean {
@@ -197,6 +260,7 @@ pub fn run_on_device<D: BlockDevice>(
             volume_size,
             remove,
         } => {
+            let plan = prepare()?;
             let expected = VolumeIdentity {
                 label: label.clone(),
                 size: *volume_size,
@@ -212,6 +276,7 @@ pub fn run_on_device<D: BlockDevice>(
             Ok(JobReport {
                 removed: report.removed,
                 verify: report.verify,
+                ..JobReport::default()
             })
         }
     }
@@ -245,6 +310,9 @@ pub(crate) mod tests {
                 label: "VAGFLASH_FW".into(),
                 cluster_size: 32 * 1024,
                 volume_id: 1,
+                backup_markers: Vec::new(),
+                saved_backup: None,
+                capacity_check: false,
             },
             staging: PathBuf::from("/nonexistent"),
             manifest: Manifest::default(),

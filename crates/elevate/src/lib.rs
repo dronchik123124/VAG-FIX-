@@ -5,6 +5,8 @@
 mod job;
 #[cfg(target_os = "macos")]
 mod macos;
+#[cfg(target_os = "macos")]
+mod mount_guard;
 mod protocol;
 #[cfg(windows)]
 mod windows;
