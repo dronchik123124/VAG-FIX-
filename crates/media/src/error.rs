@@ -54,6 +54,18 @@ pub enum MediaError {
         "the job writes {path} but the volume already has {existing}, which the job does not remove"
     )]
     Occupied { path: String, existing: String },
+    #[error("the drive holds a unit backup that is not saved on this computer: {}", found.join(", "))]
+    BackupNotSaved { found: Vec<String> },
+    #[error("the saved backup does not match what was read from the drive")]
+    BackupCopyMismatch,
+    #[error("backup marker {marker:?}: {reason}")]
+    InvalidMarker { marker: String, reason: NameError },
+    #[error("{0:?} is not a valid car id")]
+    InvalidCarId(String),
+    #[error(
+        "the drive does not hold what was written at byte {offset}; it is probably smaller than the {size} bytes it reports"
+    )]
+    FakeCapacity { offset: u64, size: u64 },
     #[error(transparent)]
     Io(#[from] io::Error),
 }
@@ -105,6 +117,11 @@ impl MediaError {
             MediaError::VolumeMismatch { .. } => "volume_mismatch",
             MediaError::InvalidRemovePath { .. } => "invalid_remove_path",
             MediaError::Occupied { .. } => "volume_occupied",
+            MediaError::BackupNotSaved { .. } => "backup_not_saved",
+            MediaError::BackupCopyMismatch => "backup_copy_mismatch",
+            MediaError::InvalidMarker { .. } => "invalid_backup_marker",
+            MediaError::InvalidCarId(_) => "invalid_car_id",
+            MediaError::FakeCapacity { .. } => "fake_capacity",
             MediaError::Io(_) => "io",
         }
     }

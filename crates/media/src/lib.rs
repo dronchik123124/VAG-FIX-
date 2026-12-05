@@ -2,7 +2,9 @@
 //! files and in-memory devices only, never real drives.
 
 mod aligned;
+mod backup;
 mod block;
+mod capacity;
 mod clean;
 mod drives;
 mod error;
@@ -14,7 +16,12 @@ mod verify;
 mod writer;
 
 pub use aligned::{Aligned, DeviceRange};
+pub use backup::{
+    BACKUP_FILES, BACKUP_MANIFEST, SavedBackup, check_backup_saved, find_backups, list_backups,
+    new_backup_folder, save_backup, verify_saved_backup,
+};
 pub use block::{BlockDevice, ImageFile, MemoryDevice};
+pub use capacity::{CAPACITY_BLOCK_SIZE, CAPACITY_BLOCKS, check_capacity};
 pub use clean::{CleanReport, CleanStage, VolumeIdentity, clean_volume, read_identity};
 pub use drives::{
     Bus, DriveInfo, DriveWatcher, DrivesResult, POLL_INTERVAL, is_target, list_drives, list_targets,
